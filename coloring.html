@@ -1826,6 +1826,119 @@
           }
         }
       }
+      // Stronger face-detail pass: in a small or soft photo the eyes, eyebrows,
+      // glasses and mouth are only a little darker than the skin around them, so
+      // the edge search above misses them. Find the skin areas first, then look
+      // for dark strokes only inside them (and inside the small holes in them,
+      // where eyes and mouths sit). Fur, clothes and wood are left alone.
+      {
+        const den = new Float32Array(n);
+        for (let i = 0; i < n; i++) den[i] = 0.299 * soft[i * 3] + 0.587 * soft[i * 3 + 1] + 0.114 * soft[i * 3 + 2];
+        const I1 = new Float64Array((w + 1) * (h + 1));
+        const I2 = new Float64Array((w + 1) * (h + 1));
+        const I3 = new Float64Array((w + 1) * (h + 1));
+        for (let y = 0; y < h; y++) {
+          let r1 = 0, r2 = 0, r3 = 0;
+          for (let x = 0; x < w; x++) {
+            const c = (y * w + x) * 3;
+            r1 += soft[c]; r2 += soft[c + 1]; r3 += soft[c + 2];
+            const o = (y + 1) * (w + 1) + x + 1, u = y * (w + 1) + x + 1;
+            I1[o] = I1[u] + r1; I2[o] = I2[u] + r2; I3[o] = I3[u] + r3;
+          }
+        }
+        const R2 = Math.max(6, Math.round(Math.min(w, h) * 0.03));
+        const box = (I, x0, y0, x1, y1) => (I[(y1 + 1) * (w + 1) + x1 + 1] - I[y0 * (w + 1) + x1 + 1] - I[(y1 + 1) * (w + 1) + x0] + I[y0 * (w + 1) + x0]);
+        const skin = new Uint8Array(n);
+        for (let y = 0; y < h; y++) {
+          const y0 = y > R2 ? y - R2 : 0, y1 = y + R2 < h ? y + R2 : h - 1;
+          for (let x = 0; x < w; x++) {
+            const x0 = x > R2 ? x - R2 : 0, x1 = x + R2 < w ? x + R2 : w - 1;
+            const cnt = (y1 - y0 + 1) * (x1 - x0 + 1);
+            const mr = box(I1, x0, y0, x1, y1) / cnt, mg = box(I2, x0, y0, x1, y1) / cnt, mb = box(I3, x0, y0, x1, y1) / cnt;
+            const mx = Math.max(mr, mg, mb), mn = Math.min(mr, mg, mb);
+            if (mr > 90 && mr > mg && mg > mb && mr - mg >= 8 && mr - mg <= 100 && mg - mb >= 0 && mg - mb <= 24 && (mx - mn) <= mx * 0.68) skin[y * w + x] = 1;
+          }
+        }
+        // tidy the skin mask, then mark the outside area (everything reachable
+        // from the picture border without crossing skin)
+        const sk = new Uint8Array(n), ktmp = new Uint8Array(n);
+        dilateMask(skin, sk, ktmp, w, h, 2);
+        erodeMask(sk, skin, ktmp, w, h, 2);
+        const zone = new Uint8Array(skin);
+        const outside = new Uint8Array(n);
+        const fq = new Int32Array(n);
+        let fh = 0, ft = 0;
+        for (let x = 0; x < w; x++) {
+          let i = x;
+          if (!zone[i] && !outside[i]) { outside[i] = 1; fq[ft++] = i; }
+          i = (h - 1) * w + x;
+          if (!zone[i] && !outside[i]) { outside[i] = 1; fq[ft++] = i; }
+        }
+        for (let y = 0; y < h; y++) {
+          let i = y * w;
+          if (!zone[i] && !outside[i]) { outside[i] = 1; fq[ft++] = i; }
+          i = y * w + w - 1;
+          if (!zone[i] && !outside[i]) { outside[i] = 1; fq[ft++] = i; }
+        }
+        while (fh < ft) {
+          const j = fq[fh++], x = j % w, y = (j / w) | 0;
+          if (x > 0) { const k = j - 1; if (!zone[k] && !outside[k]) { outside[k] = 1; fq[ft++] = k; } }
+          if (x < w - 1) { const k = j + 1; if (!zone[k] && !outside[k]) { outside[k] = 1; fq[ft++] = k; } }
+          if (y > 0) { const k = j - w; if (!zone[k] && !outside[k]) { outside[k] = 1; fq[ft++] = k; } }
+          if (y < h - 1) { const k = j + w; if (!zone[k] && !outside[k]) { outside[k] = 1; fq[ft++] = k; } }
+        }
+        // small non-skin holes inside skin (eyes, glasses, mouths) join the zone
+        const hseen = new Uint8Array(n), hcomp = new Int32Array(n);
+        for (let s0 = 0; s0 < n; s0++) {
+          if (zone[s0] || outside[s0] || hseen[s0]) continue;
+          let hd = 0, tl = 0;
+          hseen[s0] = 1;
+          hcomp[tl++] = s0;
+          while (hd < tl) {
+            const j = hcomp[hd++], x = j % w, y = (j / w) | 0;
+            if (x > 0) { const k = j - 1; if (!zone[k] && !outside[k] && !hseen[k]) { hseen[k] = 1; hcomp[tl++] = k; } }
+            if (x < w - 1) { const k = j + 1; if (!zone[k] && !outside[k] && !hseen[k]) { hseen[k] = 1; hcomp[tl++] = k; } }
+            if (y > 0) { const k = j - w; if (!zone[k] && !outside[k] && !hseen[k]) { hseen[k] = 1; hcomp[tl++] = k; } }
+            if (y < h - 1) { const k = j + w; if (!zone[k] && !outside[k] && !hseen[k]) { hseen[k] = 1; hcomp[tl++] = k; } }
+          }
+          if (tl <= n * 0.012) for (let k = 0; k < tl; k++) zone[hcomp[k]] = 1;
+        }
+        const cand = new Uint8Array(n);
+        for (let y = 0; y < h; y++) {
+          const y0 = y > R2 ? y - R2 : 0, y1 = y + R2 < h ? y + R2 : h - 1;
+          for (let x = 0; x < w; x++) {
+            const i = y * w + x;
+            if (!zone[i]) continue;
+            const x0 = x > R2 ? x - R2 : 0, x1 = x + R2 < w ? x + R2 : w - 1;
+            const cnt = (y1 - y0 + 1) * (x1 - x0 + 1);
+            const bgL = box(I1, x0, y0, x1, y1) / cnt * 0.299 + box(I2, x0, y0, x1, y1) / cnt * 0.587 + box(I3, x0, y0, x1, y1) / cnt * 0.114;
+            if (bgL - den[i] > 13 && den[i] < 165) cand[i] = 1;
+          }
+        }
+        // join the pieces of one stroke, then take back the outer ring
+        const jr = Math.max(1, Math.round(Math.min(w, h) * 0.002));
+        const grown = new Uint8Array(n), gtmp = new Uint8Array(n);
+        dilateMask(cand, grown, gtmp, w, h, jr);
+        erodeMask(grown, cand, gtmp, w, h, jr);
+        const vis2 = new Uint8Array(n), comp2 = new Int32Array(n);
+        const minA = Math.max(22, Math.round(n * 0.00006)), maxA = Math.round(n * 0.003);
+        for (let s0 = 0; s0 < n; s0++) {
+          if (!cand[s0] || vis2[s0]) continue;
+          let hd = 0, tl = 0;
+          vis2[s0] = 1;
+          comp2[tl++] = s0;
+          while (hd < tl) {
+            const j = comp2[hd++], x = j % w, y = (j / w) | 0;
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+              const nx = x + dx, ny = y + dy;
+              if ((!dx && !dy) || nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+              const k = ny * w + nx;
+              if (cand[k] && !vis2[k]) { vis2[k] = 1; comp2[tl++] = k; }
+            }
+          }
+          if (tl >= minA && tl <= maxA) for (let k = 0; k < tl; k++) mark[comp2[k]] = 1;
+        }
+      }
       // Close every open area: draw a line where two cleaned colour zones meet.
       // The zones are built from the softened picture and small pieces are merged
       // into their neighbours, so the lines are long smooth curves, not specks.
