@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Christmas Coloring Book · A Secret Project by Isaiah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #fff4dc;
+    --gold: #f6c453;
+    --gold-deep: #c98a22;
+    --red: #b3202a;
+    --green: #146b3a;
+    --night: #06181a;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Nunito", system-ui, -apple-system, sans-serif;
+    color: var(--cream);
+    background: var(--night);
+    overflow-x: hidden;
+  }
+
+  h1, h2, .display {
+    font-family: "Mountains of Christmas", "Georgia", serif;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  /* ---------- Cozy night background ---------- */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: url("assets/wheel-bg.png") center / cover no-repeat;
+    filter: brightness(0.5) saturate(1.05);
+    transform: scale(1.04);
+  }
+  .bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(8, 30, 32, 0.25) 0%, rgba(3, 14, 15, 0.72) 70%, rgba(3, 12, 13, 0.9) 100%),
+      linear-gradient(180deg, rgba(3, 14, 15, 0.7) 0%, transparent 22%, transparent 70%, rgba(3, 14, 15, 0.85) 100%);
+  }
+
+  #snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 40;
+    pointer-events: none;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: relative;
+    z-index: 60;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 900;
+    font-size: 0.92rem;
+    color: #4a2a14;
+    text-decoration: none;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 2px solid #3a2011;
+    background: linear-gradient(180deg, #ffe9b8, #f6c453);
+    box-shadow: 0 4px 0 #8a5a12, 0 8px 16px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease, filter 0.15s ease;
+    white-space: nowrap;
+  }
+  .pill-link:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .pill-link:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a5a12; }
+  .brand {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    color: var(--gold);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  }
+
+  /* ---------- Head ---------- */
+  main {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 16px 46px;
+  }
+  .col-head {
+    text-align: center;
+    padding: 6px 0 4px;
+  }
+  .col-head .kicker {
+    display: inline-block;
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    font-size: clamp(0.7rem, 1.5vw, 0.86rem);
+    color: var(--gold);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  }
+  .col-head h1 {
+    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    line-height: 0.95;
+    color: var(--cream);
+    text-shadow:
+      0 0 18px rgba(246, 196, 83, 0.55),
+      0 0 46px rgba(246, 196, 83, 0.3),
+      0 4px 0 rgba(120, 20, 26, 0.85),
+      0 10px 24px rgba(0, 0, 0, 0.65);
+  }
+  .col-head .sub {
+    margin: 10px auto 0;
+    max-width: 640px;
+    font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+    font-weight: 700;
+    color: #ffe9bd;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+    gap: clamp(16px, 3vw, 34px);
+    align-items: start;
+    margin-top: 20px;
+  }
+  .col-left {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 3vw, 26px);
+    min-width: 0;
+  }
+
+  /* ---------- Colouring workspace ---------- */
+  .workspace {
+    border-radius: 16px;
+    border: 3px solid rgba(246, 196, 83, 0.5);
+    background: rgba(8, 24, 26, 0.62);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    padding: 14px clamp(10px, 2vw, 18px) 12px;
+  }
+  .work-empty {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    border: 3px dashed rgba(255, 233, 189, 0.35);
+    border-radius: 12px;
+    padding: 24px 16px;
+  }
+  .work-empty .big {
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: #ffe9bd;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+  .work-empty .small {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #ffe9bd;
+    opacity: 0.85;
+  }
+  .work-empty .snow-icon {
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .palette-wrap { margin-bottom: 10px; }
+  .palette-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 6px;
+  }
+  .palette-title {
+    margin: 0;
+    font-family: "Caveat", cursive;
+    font-size: 1.25rem;
+    color: var(--gold);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+  .current-colour {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #fff4dc;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 233, 189, 0.3);
+    border-radius: 999px;
+    padding: 4px 11px 4px 6px;
+  }
+  .current-colour .chip {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+    display: block;
+  }
+
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    align-items: flex-start;
+  }
+  .swatches-more { margin-top: 8px; }
+  .swatches-more[hidden] { display: none; }
+  .more-title {
+    margin: 0 0 5px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffd98a;
+    opacity: 0.9;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .swatch .dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--c);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    display: block;
+    transition: transform 0.12s ease;
+  }
+  .swatch:hover .dot { transform: translateY(-1px) scale(1.05); }
+  .swatch .hex {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.56rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #ffe9bd;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  }
+  .swatch.sel .dot { outline: 3px solid #f6c453; outline-offset: 2px; }
+  .swatch.sel .hex { color: #ffffff; }
+  .swatch:focus-visible, .tool-btn:focus-visible, .seg-btn:focus-visible {
+    outline: 3px solid #fff2c2;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  .swatch.erase .dot {
+    background:
+      linear-gradient(135deg, #ffffff 0 46%, #d9c7a3 46% 54%, #ffffff 54% 100%);
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .tool-btn {
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: #ffe9bd;
+    background: rgba(30, 16, 8, 0.5);
+    border: 1.5px solid rgba(255, 233, 189, 0.45);
+    border-radius: 999px;
+    padding: 7px 13px;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.2s ease, background 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tool-btn:hover:not(:disabled) { background: rgba(60, 32, 16, 0.65); transform: translateY(-1px); }
+  .tool-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .tool-btn.sel {
+    color: #4a2a14;
+    background: linear-gradient(180deg, #ffe9b8, #f6c453);
+    border-color: #3a2011;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .canvas-wrap #colorCanvas {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .label-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* ripple ring shown where a fill starts to spread */
+  .fill-ripple {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px rgba(58, 32, 17, 0.4), 0 0 18px rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+    animation: fill-ripple 0.5s ease-out forwards;
+  }
+  @keyframes fill-ripple {
+    from { opacity: 0.95; transform: scale(0.5); }
+    to { opacity: 0; transform: scale(6.5); }
+  }
+
+  /* ---------- Sections and their colours (Auto colour) ---------- */
+  .sections {
+    margin-bottom: 10px;
+    padding: 9px 10px 10px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(246, 196, 83, 0.4);
+    background: rgba(0, 0, 0, 0.28);
+  }
+  .sections .palette-top { align-items: center; margin-bottom: 4px; }
+  .sections-help {
+    margin: 0 0 7px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    line-height: 1.3;
+    color: #ffe9bd;
+    opacity: 0.92;
+  }
+  .section-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .section-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px 3px 4px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 233, 189, 0.35);
+    background: rgba(0, 0, 0, 0.32);
+    color: #ffe9bd;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .section-chip:hover { transform: translateY(-1px); border-color: rgba(246, 196, 83, 0.7); }
+  .section-chip .num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f6c453;
+    color: #3a2011;
+    display: grid;
+    place-items: center;
+    font-family: "Nunito", sans-serif;
+    font-weight: 900;
+    font-size: 0.62rem;
+  }
+  .section-chip .sw {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--c);
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    display: block;
+  }
+  .section-chip.sel {
+    border-color: #f6c453;
+    background: rgba(246, 196, 83, 0.24);
+    color: #fff7e4;
+  }
+  .section-chip .num + .num { margin-left: -4px; }
+  .section-chip.part { opacity: 0.75; }
+  .section-chip.done { opacity: 0.42; }
+  .section-chip:focus-visible { outline: 3px solid #fff2c2; outline-offset: 2px; }
+
+  #colorCanvas {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.2);
+    cursor: crosshair;
+    touch-action: manipulation;
+  }
+  .work-hint {
+    margin: 10px 0 2px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: #ffe9bd;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+  }
+
+  /* ---------- Coloring book page preview ---------- */
+  .page-block {
+    text-align: center;
+    border-radius: 16px;
+    border: 3px solid rgba(255, 233, 189, 0.22);
+    background: rgba(8, 24, 26, 0.45);
+    padding: 14px 12px 16px;
+  }
+  .page-block h3 {
+    font-family: "Mountains of Christmas", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3.4vw, 2rem);
+    line-height: 1;
+    color: var(--gold);
+    margin: 0 0 4px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+  .page-block .page-sub {
+    margin: 0 0 12px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: #ffe9bd;
+    opacity: 0.9;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  }
+  #pageCanvas {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    aspect-ratio: 1414 / 2000;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.18),
+      0 20px 48px rgba(0, 0, 0, 0.62),
+      0 0 46px rgba(246, 196, 83, 0.14);
+  }
+
+  /* ---------- Wood card controls ---------- */
+  .controls {
+    position: relative;
+    border-radius: 16px;
+    border: 8px solid #3a2011;
+    padding: 24px 20px 22px;
+    background:
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.13) 0 2px, transparent 2px 54px),
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 3px, rgba(0, 0, 0, 0.09) 3px 12px),
+      linear-gradient(155deg, #8a5631 0%, #6a3d22 38%, #7a4828 62%, #4f2b17 100%);
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 214, 150, 0.14),
+      inset 0 0 40px rgba(0, 0, 0, 0.45),
+      0 26px 60px rgba(0, 0, 0, 0.65);
+  }
+  .controls .eyebrow {
+    margin: 0 0 4px;
+    text-align: center;
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    color: var(--gold);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  }
+  .controls h2 {
+    text-align: center;
+    font-size: clamp(1.6rem, 4.2vw, 2.2rem);
+    line-height: 1.05;
+    color: #fff1d2;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55), 0 0 22px rgba(246, 196, 83, 0.25);
+  }
+  .muted {
+    margin: 8px 0 0;
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffe9bd;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+  }
+  .muted.small { font-size: 0.82rem; opacity: 0.9; }
+
+  .btn {
+    font-family: "Nunito", sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    color: #4a2a14;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 2px solid #3a2011;
+    background: linear-gradient(180deg, #ffe9b8, #f6c453);
+    box-shadow: 0 4px 0 #8a5a12, 0 8px 14px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, opacity 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #8a5a12; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; filter: saturate(0.6); }
+  .btn:focus-visible, .pill-link:focus-visible, input[type="range"]:focus-visible {
+    outline: 3px solid #fff2c2;
+    outline-offset: 3px;
+  }
+  .btn-green {
+    color: #fff4dc;
+    border-color: rgba(255, 255, 255, 0.35);
+    background: linear-gradient(180deg, #1c8a4e, #0f5a30);
+    box-shadow: 0 4px 0 #08381d, 0 8px 14px rgba(0, 0, 0, 0.4);
+  }
+  .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 #08381d; }
+  .btn-ghost {
+    color: #ffe9bd;
+    border-color: rgba(255, 233, 189, 0.45);
+    background: rgba(30, 16, 8, 0.45);
+    box-shadow: none;
+    font-size: 0.86rem;
+    padding: 9px 16px;
+  }
+  .btn-ghost:active:not(:disabled) { box-shadow: none; }
+
+  .pick-btn {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    font-size: 1.04rem;
+    padding: 14px 20px;
+  }
+  .drop-hint {
+    margin: 12px 0 0;
+    text-align: center;
+    font-family: "Caveat", cursive;
+    font-size: 1.15rem;
+    color: #ffd98a;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .status {
+    margin: 12px 0 0;
+    min-height: 1.25em;
+    text-align: center;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #ffe9bd;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  }
+  .status.error { color: #ffb3a8; }
+
+  .rule {
+    height: 0;
+    margin: 16px 0 14px;
+    border-top: 2px dashed rgba(255, 233, 189, 0.32);
+  }
+
+  .slider-row label, .seg-row .seg-label {
+    display: block;
+    text-align: center;
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    color: var(--gold);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  }
+  input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 10px 0 6px;
+    height: 28px;
+    accent-color: #f6c453;
+    cursor: pointer;
+    background: transparent;
+  }
+  input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
+  .slider-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #ffe9bd;
+    opacity: 0.85;
+  }
+
+  .seg {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .seg-btn {
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: #ffe9bd;
+    background: rgba(30, 16, 8, 0.5);
+    border: 1.5px solid rgba(255, 233, 189, 0.45);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .seg-btn.sel {
+    color: #4a2a14;
+    background: linear-gradient(180deg, #ffe9b8, #f6c453);
+    border-color: #3a2011;
+    box-shadow: 0 3px 0 #8a5a12;
+  }
+  .seg-btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .seg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .seg-help {
+    margin: 8px 0 0;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #ffe9bd;
+    opacity: 0.92;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .actions .btn {
+    flex: 1 1 130px;
+    font-size: 0.92rem;
+    padding: 12px 10px;
+    white-space: nowrap;
+  }
+  .actions .btn-ghost { flex: 1 1 100%; font-size: 0.86rem; }
+
+  /* ---------- Festive touches ---------- */
+  main::before {
+    content: "";
+    display: block;
+    height: 22px;
+    margin: 2px auto 10px;
+    max-width: 760px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='22'%3E%3Cpath d='M0 1h84' stroke='%23c98a22' stroke-width='2'/%3E%3Cpath d='M2 2h24l-12 18z' fill='%23b3202a'/%3E%3Cpath d='M28 2h24l-12 18z' fill='%23146b3a'/%3E%3Cpath d='M56 2h26l-13 18z' fill='%23f6c453'/%3E%3C/svg%3E") repeat-x center / auto 22px;
+  }
+  .workspace {
+    border-color: rgba(246, 196, 83, 0.6);
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.5),
+      inset 0 0 0 2px rgba(20, 107, 58, 0.35),
+      inset 0 0 40px rgba(246, 196, 83, 0.07);
+  }
+  .page-block {
+    border-color: rgba(246, 196, 83, 0.55);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(246, 196, 83, 0.16), transparent 46%),
+      radial-gradient(circle at 90% 100%, rgba(20, 107, 58, 0.3), transparent 52%),
+      rgba(8, 24, 26, 0.55);
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.5),
+      inset 0 0 0 2px rgba(179, 32, 42, 0.5);
+  }
+  .page-block h3 {
+    color: #ffd98a;
+    text-shadow: 0 2px 0 rgba(120, 20, 26, 0.85), 0 8px 18px rgba(0, 0, 0, 0.55);
+  }
+  .controls::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 10px;
+    height: 0;
+    border-top: 2px dashed rgba(246, 196, 83, 0.45);
+    pointer-events: none;
+  }
+
+  /* ---------- Embedded in the wonderland walk ---------- */
+  html.embed, html.embed body { background: transparent; }
+  html.embed .bg, html.embed #snow, html.embed .topbar { display: none !important; }
+  html.embed main { padding: 0 14px 24px; max-width: 1240px; }
+  html.embed main::before { margin-top: 0; }
+  html.embed .col-head { padding: 0 0 2px; }
+  html.embed .col-head h1 { font-size: clamp(1.8rem, 4.6vw, 3rem); }
+  html.embed .col-head .sub { margin-top: 6px; max-width: 600px; font-size: clamp(0.86rem, 1.6vw, 1rem); }
+  html.embed .layout { margin-top: 12px; }
+  @media (max-width: 640px) {
+    html.embed main { padding-top: 40px; }
+    html.embed .col-head .sub { font-size: 0.84rem; }
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .controls { order: 1; }
+    .col-left { order: 2; }
+    .topbar { padding-top: 10px; }
+    .col-head { padding-top: 12px; }
+  }
+  @media (max-width: 420px) {
+    .pill-link { font-size: 0.8rem; padding: 8px 12px; }
+    .brand { font-size: 0.98rem; }
+    .controls { padding: 20px 14px 18px; border-width: 7px; }
+    .btn { font-size: 0.94rem; padding: 11px 14px; }
+    .actions .btn { flex: 1 1 100%; }
+    .swatch .dot { width: 30px; height: 30px; }
+    .swatch .hex { font-size: 0.52rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fill-ripple { display: none; }
+    html { scroll-behavior: auto; }
+    .btn, .pill-link, .swatch .dot { transition: none; }
+  }
+
+  /* ---------- Print: only the coloring page ---------- */
+  #printArea { display: none; }
+  @media print {
+    @page { size: A4 portrait; margin: 6mm; }
+    html, body { background: #fff !important; overflow: visible !important; min-height: 0; }
+    body > * { display: none !important; }
+    #printArea {
+      display: flex !important;
+      position: static;
+      width: 100%;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+    #printImg {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+</style>
+</head>
+<body>
+<script>if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add("embed");</script>
+
+<div class="bg" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="topbar">
+  <a class="pill-link" href="index.html">← Back to the wonderland</a>
+  <span class="brand">Christmas SECRET PROJECT</span>
+</div>
+
+<main>
+  <header class="col-head">
+    <span class="kicker">🎄 A festive little art corner 🎄</span>
+    <h1>Christmas Coloring Book</h1>
+    <p class="sub">1. Pick any picture. 2. Colour it by hand or press Auto colour. 3. Download or print your page!</p>
+  </header>
+
+  <div class="layout">
+    <div class="col-left">
+      <!-- colouring workspace -->
+      <section class="workspace" aria-label="Colour your picture">
+        <div class="work-empty" id="workEmpty">
+          <span class="snow-icon" aria-hidden="true">🖍️</span>
+          <span class="big">Your picture will appear here</span>
+          <span class="small">Pick a photo or a drawing and start colouring it in.</span>
+        </div>
+
+        <div class="palette-wrap" id="paletteWrap" hidden>
+          <div class="palette-top">
+            <p class="palette-title">Colours from your picture</p>
+            <span class="current-colour" id="currentColour" title="Selected colour">
+              <span class="chip" id="currentChip"></span>
+              <span id="currentHex">#FFFFFF</span>
+            </span>
+          </div>
+          <div class="swatches" id="swatches" role="group" aria-label="Colour palette with hex codes"></div>
+          <div class="swatches-more" id="swatchesMore">
+            <p class="more-title">More colours</p>
+            <div class="swatches" id="swatchesExtra" role="group" aria-label="More colours with hex codes"></div>
+          </div>
+          <div class="tools">
+            <button class="tool-btn sel" id="fillBtn" type="button" title="Tap a part to fill it">🪣 Fill</button>
+            <button class="tool-btn" id="brushBtn" type="button" title="Drag to paint freehand">🖌 Brush</button>
+            <button class="tool-btn" id="eraseBtn" type="button" title="Colour with white">🧽 Eraser</button>
+            <button class="tool-btn" id="undoBtn" type="button" disabled>↩ Undo</button>
+            <button class="tool-btn" id="clearBtn" type="button" disabled>🗑 Clear colours</button>
+          </div>
+        </div>
+
+        <div class="sections" id="sectionWrap" hidden>
+          <div class="palette-top">
+            <p class="palette-title">Sections and their colours</p>
+            <button class="tool-btn" id="fillAllBtn" type="button" title="Fill every section at once">✨ Fill all</button>
+          </div>
+          <p class="sections-help">Each chip is one colour group. Tap a colour chip to see where that colour goes. Then tap a numbered part of the picture to colour it.</p>
+          <div class="section-chips" id="sectionChips" role="group" aria-label="Sections and their colours"></div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap" hidden>
+          <canvas id="colorCanvas" role="img" aria-label="Line art of your picture. Tap a part to fill it with the selected colour."></canvas>
+          <canvas id="labelCanvas" class="label-canvas" aria-hidden="true"></canvas>
+        </div>
+        <p class="work-hint" id="workHint" hidden>Tap a part of the picture to fill it with the selected colour.</p>
+      </section>
+
+      <!-- printable page -->
+      <section class="page-block" id="pageBlock" hidden>
+        <h3>🎄 Your Coloring Book Page 🎄</h3>
+        <p class="page-sub">A4 page with a festive frame. Download it or print it!</p>
+        <canvas id="pageCanvas" width="1414" height="2000" role="img" aria-label="Preview of your Christmas coloring page"></canvas>
+      </section>
+    </div>
+
+    <aside class="controls" aria-label="Coloring book controls">
+      <p class="eyebrow">Make your own coloring page</p>
+      <h2>1. Pick a picture</h2>
+      <p class="muted">Use a photo from your phone, or a drawing from your device.</p>
+
+      <input type="file" id="fileInput" accept="image/*" hidden />
+      <button class="btn pick-btn" id="pickBtn" type="button">📷 Choose a picture</button>
+      <p class="drop-hint">…or drop a picture here</p>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <div class="rule"></div>
+
+      <div class="slider-row">
+        <label for="strength">2. Line strength</label>
+        <input type="range" id="strength" min="0" max="100" value="55" step="1" disabled />
+        <div class="slider-ends"><span>Light lines</span><span>Bold lines</span></div>
+      </div>
+
+      <div class="rule"></div>
+
+      <div class="seg-row">
+        <span class="seg-label" id="colorModeLabel">3. How do you want to colour?</span>
+        <div class="seg" role="group" aria-labelledby="colorModeLabel">
+          <button class="seg-btn sel" id="handBtn" type="button" disabled aria-describedby="modeHelp">✋ By hand</button>
+          <button class="seg-btn" id="autoBtn" type="button" disabled aria-describedby="modeHelp">✨ Auto colour</button>
+        </div>
+        <p class="seg-help" id="modeHelp">By hand: you tap a part to colour it. Auto colour: tap a colour chip to see its sections, then tap a section to colour it. Or press Fill all.</p>
+      </div>
+
+      <div class="rule"></div>
+
+      <div class="seg-row">
+        <span class="seg-label" id="pageStyleLabel">4. Your coloring book page</span>
+        <div class="seg" role="group" aria-labelledby="pageStyleLabel">
+          <button class="seg-btn sel" id="pageColouredBtn" type="button" disabled>🎨 My colours</button>
+          <button class="seg-btn" id="pageBlankBtn" type="button" disabled>✏️ Blank lines</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="downloadBtn" type="button" disabled>⬇ Download page</button>
+        <button class="btn btn-green" id="printBtn" type="button" disabled>🖨 Print</button>
+        <button class="btn btn-ghost" id="anotherBtn" type="button" hidden>🔄 Try another picture</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div id="printArea" aria-hidden="true"><img id="printImg" alt="Christmas coloring page" /></div>
+
+<script src="assets/snow-gl.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pad2 = (n) => (n < 16 ? "0" : "") + n.toString(16);
+  const toHex = (r, g, b) => ("#" + pad2(clamp(Math.round(r), 0, 255)) + pad2(clamp(Math.round(g), 0, 255)) + pad2(clamp(Math.round(b), 0, 255))).toUpperCase();
+  const hexToRgb = (hex) => {
+    const h = hex.replace("#", "");
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  };
+
+  /* ---------- page constants ---------- */
+  const PAGE_W = 1414;
+  const PAGE_H = 2000;
+  const ART = { x: 110, y: 300, w: 1194, h: 1504 }; // printable picture area
+  const RED = "#b3202a";
+  const GREEN = "#146b3a";
+  const GOLD = "#c98a22";
+  const WHITE = "#FFFFFF";
+
+  /* ---------- elements ---------- */
+  const pageCanvas = document.getElementById("pageCanvas");
+  const pctx = pageCanvas.getContext("2d");
+  const colorCanvas = document.getElementById("colorCanvas");
+  const workEmpty = document.getElementById("workEmpty");
+  const workHint = document.getElementById("workHint");
+  const paletteWrap = document.getElementById("paletteWrap");
+  const swatchesEl = document.getElementById("swatches");
+  const swatchesMore = document.getElementById("swatchesMore");
+  const swatchesExtra = document.getElementById("swatchesExtra");
+  const currentChip = document.getElementById("currentChip");
+  const currentHex = document.getElementById("currentHex");
+  const eraseBtn = document.getElementById("eraseBtn");
+  const fillBtn = document.getElementById("fillBtn");
+  const brushBtn = document.getElementById("brushBtn");
+  const undoBtn = document.getElementById("undoBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const pageBlock = document.getElementById("pageBlock");
+  const pageColouredBtn = document.getElementById("pageColouredBtn");
+  const pageBlankBtn = document.getElementById("pageBlankBtn");
+  const handBtn = document.getElementById("handBtn");
+  const autoBtn = document.getElementById("autoBtn");
+  const sectionWrap = document.getElementById("sectionWrap");
+  const sectionChips = document.getElementById("sectionChips");
+  const fillAllBtn = document.getElementById("fillAllBtn");
+  const canvasWrap = document.getElementById("canvasWrap");
+  const labelCanvas = document.getElementById("labelCanvas");
+  const labelCtx = labelCanvas.getContext("2d");
+  const fileInput = document.getElementById("fileInput");
+  const pickBtn = document.getElementById("pickBtn");
+  const anotherBtn = document.getElementById("anotherBtn");
+  const statusEl = document.getElementById("status");
+  const strengthInput = document.getElementById("strength");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const printBtn = document.getElementById("printBtn");
+  const printImg = document.getElementById("printImg");
+
+  /* ---------- state ---------- */
+  const state = {
+    loaded: false,
+    busy: false,
+    lineArt: null,          // canvas with the black-and-white line art
+    blurred: null,          // Float32Array of the softened grey picture
+    w: 0,
+    h: 0,
+    palette: [],            // hex codes found in the picture
+    current: WHITE,         // selected colour (hex)
+    pageMode: "colored",    // "colored" | "blank"
+    mode: "hand",           // "hand" | "auto" (paint by numbers)
+    colorRef: null,         // colours of the picture, one packed pixel per line-art pixel
+    sections: null,         // numbered sections with their colours (auto mode)
+    hlColourHex: null,      // colour chip the visitor is looking at
+    hlPixels: [],           // pixel indices highlighted on the overlay
+    hlImg: null,            // ImageData used to draw the highlight
+    undoDone: [],           // done flags of the sections, kept with each undo step
+    tool: "fill",           // "fill" | "brush"
+    brushPx: 14,
+    drawing: false,
+    // colouring data
+    colorCtx: null,
+    imgData: null,
+    packed: null,           // Uint32Array view over the coloured pixels
+    ink: null,              // Uint8Array, 1 where a dark outline pixel sits
+    stack: null,
+    undo: []
+  };
+
+  function setStatus(text, isError) {
+    statusEl.textContent = text || "";
+    statusEl.classList.toggle("error", !!isError);
+  }
+
+  /* =====================================================
+     PART 1: small vector decoration toolkit
+     ===================================================== */
+  function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    if (c.roundRect) {
+      c.roundRect(x, y, w, h, r);
+    } else {
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+  }
+
+  function snowflake(c, x, y, r, color, rot, lw) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot || 0);
+    c.strokeStyle = color;
+    c.lineWidth = lw || 3;
+    c.lineCap = "round";
+    for (let i = 0; i < 6; i++) {
+      c.rotate(Math.PI / 3);
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.lineTo(0, -r);
+      c.moveTo(0, -r * 0.62);
+      c.lineTo(r * 0.26, -r * 0.86);
+      c.moveTo(0, -r * 0.62);
+      c.lineTo(-r * 0.26, -r * 0.86);
+      c.stroke();
+    }
+    c.beginPath();
+    c.arc(0, 0, r * 0.14, 0, Math.PI * 2);
+    c.fillStyle = color;
+    c.fill();
+    c.restore();
+  }
+
+  function hollyLeaf(c, x, y, angle, len, fill, vein) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(angle);
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.bezierCurveTo(len * 0.22, -len * 0.36, len * 0.72, -len * 0.32, len, 0);
+    c.bezierCurveTo(len * 0.72, len * 0.32, len * 0.22, len * 0.36, 0, 0);
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill();
+    c.lineWidth = 3;
+    c.strokeStyle = "#0c4426";
+    c.stroke();
+    c.beginPath();
+    c.moveTo(len * 0.08, 0);
+    c.lineTo(len * 0.82, 0);
+    c.strokeStyle = vein;
+    c.lineWidth = 3;
+    c.lineCap = "round";
+    c.stroke();
+    c.restore();
+  }
+
+  function berry(c, x, y, r) {
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = "#b3202a";
+    c.fill();
+    c.lineWidth = 2.5;
+    c.strokeStyle = "#6f1018";
+    c.stroke();
+    c.beginPath();
+    c.arc(x - r * 0.32, y - r * 0.34, r * 0.28, 0, Math.PI * 2);
+    c.fillStyle = "rgba(255, 200, 190, 0.75)";
+    c.fill();
+  }
+
+  function hollyCorner(c, cornerX, cornerY, sx, sy) {
+    c.save();
+    c.translate(cornerX, cornerY);
+    c.scale(sx, sy);
+    hollyLeaf(c, 4, 12, 0.34, 88, "#1c7a46", "#8fd3a6");
+    hollyLeaf(c, 10, 4, 1.16, 84, "#155f36", "#79c090");
+    hollyLeaf(c, 14, 18, 0.78, 64, "#229055", "#a5e0b8");
+    berry(c, 14, 34, 12.5);
+    berry(c, 36, 22, 12.5);
+    berry(c, 27, 46, 12.5);
+    c.restore();
+  }
+
+  /* =====================================================
+     PART 2: draw the coloring book page
+     ===================================================== */
+  function drawEmptyArt(c) {
+    const cx = ART.x + ART.w / 2;
+    const cy = ART.y + ART.h / 2;
+    c.save();
+    c.setLineDash([16, 14]);
+    c.lineWidth = 4;
+    c.strokeStyle = "#d3c3a1";
+    rr(c, ART.x + 22, ART.y + 22, ART.w - 44, ART.h - 44, 34);
+    c.stroke();
+    c.setLineDash([]);
+    snowflake(c, cx, cy - 150, 34, "#d9b25e", 0, 5);
+    snowflake(c, cx - 78, cy - 108, 20, "#c9b58c", 0.3, 4);
+    snowflake(c, cx + 78, cy - 108, 20, "#c9b58c", 0.6, 4);
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillStyle = "#b3a07c";
+    c.font = '600 64px "Caveat", cursive';
+    c.fillText("Your picture will turn into", cx, cy - 24);
+    c.fillText("a coloring page right here.", cx, cy + 50);
+    c.font = '800 28px "Nunito", sans-serif';
+    c.fillStyle = "#c0af8b";
+    c.fillText("Pick a photo or a drawing to begin", cx, cy + 128);
+    c.restore();
+  }
+
+  function drawPage(art) {
+    const c = pctx;
+    c.save();
+    c.fillStyle = "#ffffff";
+    c.fillRect(0, 0, PAGE_W, PAGE_H);
+
+    /* --- festive border --- */
+    c.lineJoin = "round";
+    c.strokeStyle = RED;
+    c.lineWidth = 16;
+    rr(c, 44, 44, PAGE_W - 88, PAGE_H - 88, 48);
+    c.stroke();
+
+    c.strokeStyle = GOLD;
+    c.lineWidth = 5;
+    rr(c, 72, 72, PAGE_W - 144, PAGE_H - 144, 34);
+    c.stroke();
+
+    /* --- snowflakes in the border --- */
+    const flakePos = [
+      [PAGE_W * 0.24, 58, 15, "#d9a94a"], [PAGE_W * 0.40, 58, 11, "#2c7a4b"],
+      [PAGE_W * 0.60, 58, 11, "#2c7a4b"], [PAGE_W * 0.76, 58, 15, "#d9a94a"],
+      [PAGE_W * 0.24, PAGE_H - 58, 15, "#d9a94a"], [PAGE_W * 0.40, PAGE_H - 58, 11, "#2c7a4b"],
+      [PAGE_W * 0.60, PAGE_H - 58, 11, "#2c7a4b"], [PAGE_W * 0.76, PAGE_H - 58, 15, "#d9a94a"],
+      [58, PAGE_H * 0.28, 13, "#2c7a4b"], [58, PAGE_H * 0.52, 13, "#d9a94a"], [58, PAGE_H * 0.74, 13, "#2c7a4b"],
+      [PAGE_W - 58, PAGE_H * 0.28, 13, "#2c7a4b"], [PAGE_W - 58, PAGE_H * 0.52, 13, "#d9a94a"], [PAGE_W - 58, PAGE_H * 0.74, 13, "#2c7a4b"]
+    ];
+    for (const [x, y, r, col] of flakePos) snowflake(c, x, y, r, col, 0.2, 3);
+
+    /* --- corner holly --- */
+    hollyCorner(c, 100, 100, 1, 1);
+    hollyCorner(c, PAGE_W - 100, 100, -1, 1);
+    hollyCorner(c, 100, PAGE_H - 100, 1, -1);
+    hollyCorner(c, PAGE_W - 100, PAGE_H - 100, -1, -1);
+
+    /* --- heading --- */
+    c.textAlign = "center";
+    c.textBaseline = "alphabetic";
+    c.fillStyle = RED;
+    c.font = '700 112px "Mountains of Christmas", Georgia, serif';
+    c.fillText("Merry Christmas", PAGE_W / 2, 186);
+    c.fillStyle = GREEN;
+    c.font = '600 46px "Caveat", cursive';
+    c.fillText("Coloring Book", PAGE_W / 2, 252);
+    snowflake(c, PAGE_W / 2 - 360, 168, 20, GOLD, 0.1, 4);
+    snowflake(c, PAGE_W / 2 + 360, 168, 20, GOLD, 0.4, 4);
+
+    /* --- picture area --- */
+    c.strokeStyle = "#e2d2ae";
+    c.lineWidth = 3;
+    rr(c, ART.x - 12, ART.y - 12, ART.w + 24, ART.h + 24, 28);
+    c.stroke();
+
+    if (art) {
+      const sc = Math.min(ART.w / art.width, ART.h / art.height);
+      const dw = art.width * sc;
+      const dh = art.height * sc;
+      const dx = ART.x + (ART.w - dw) / 2;
+      const dy = ART.y + (ART.h - dh) / 2;
+      c.save();
+      rr(c, ART.x, ART.y, ART.w, ART.h, 10);
+      c.clip();
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = "high";
+      c.drawImage(art, dx, dy, dw, dh);
+      c.restore();
+    } else {
+      drawEmptyArt(c);
+    }
+
+    /* --- footer --- */
+    c.textAlign = "center";
+    c.textBaseline = "alphabetic";
+    c.fillStyle = GREEN;
+    c.font = '600 46px "Caveat", cursive';
+    c.fillText("Color me cozy  ★  Christmas 2026", PAGE_W / 2, 1918);
+
+    c.restore();
+  }
+
+  function pageArt() {
+    if (!state.loaded) return null;
+    if (state.pageMode === "blank" || !state.colorCanvasReady) return state.lineArt;
+    return colorCanvas;
+  }
+  function updatePage() {
+    drawPage(pageArt());
+  }
+
+  /* =====================================================
+     PART 3: picture -> line art
+     ===================================================== */
+  function loadViaImg(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("load failed")); };
+      img.src = url;
+    });
+  }
+
+  // Fit the picture inside the picture area, keeping its shape.
+  function fitSize(w, h) {
+    let sc = Math.min(ART.w / w, ART.h / h);
+    sc = Math.min(sc, 2.2);          // do not blow small drawings up too far
+    return { w: Math.max(2, Math.round(w * sc)), h: Math.max(2, Math.round(h * sc)) };
+  }
+
+  function buildBlurredGray(source, sw, sh) {
+    const fit = fitSize(sw, sh);
+    const w = fit.w, h = fit.h;
+
+    const cv = document.createElement("canvas");
+    cv.width = w;
+    cv.height = h;
+    const cx = cv.getContext("2d", { willReadFrequently: true });
+    cx.fillStyle = "#ffffff";        // transparent PNG areas become white paper
+    cx.fillRect(0, 0, w, h);
+    cx.imageSmoothingEnabled = true;
+    cx.imageSmoothingQuality = "high";
+    cx.drawImage(source, 0, 0, w, h);
+
+    const data = cx.getImageData(0, 0, w, h).data;
+    const n = w * h;
+    const rgb = new Float32Array(n * 3);
+    for (let i = 0, p = 0; i < n; i++, p += 4) {
+      const a = data[p + 3] / 255;
+      rgb[i * 3] = data[p] * a + 255 * (1 - a);
+      rgb[i * 3 + 1] = data[p + 1] * a + 255 * (1 - a);
+      rgb[i * 3 + 2] = data[p + 2] * a + 255 * (1 - a);
+    }
+
+    const raw = new Float32Array(rgb);   // unblurred colours, for strokes and colour areas
+
+    // Soften with a small gaussian so photo grain does not become lines.
+    const tmp = new Float32Array(n * 3);
+    for (let pass = 0; pass < 3; pass++) {
+      blurH3(rgb, tmp, w, h);
+      blurV3(tmp, rgb, w, h);
+    }
+    const gray = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      gray[i] = 0.299 * rgb[i * 3] + 0.587 * rgb[i * 3 + 1] + 0.114 * rgb[i * 3 + 2];
+    }
+    autoLevels(gray, rgb);
+    return { w, h, gray, rgb, raw };
+  }
+
+  // Stretch the tones so faded or dark photos still give clear outlines.
+  function autoLevels(gray, rgb) {
+    const hist = new Uint32Array(256);
+    const n = gray.length;
+    for (let i = 0; i < n; i++) {
+      const v = gray[i] < 0 ? 0 : gray[i] > 255 ? 255 : gray[i] | 0;
+      hist[v]++;
+    }
+    const clip = Math.floor(n * 0.005);
+    let lo = 0, hi = 255, cum = 0;
+    for (let v = 0; v < 256; v++) { cum += hist[v]; if (cum > clip) { lo = v; break; } }
+    cum = 0;
+    for (let v = 255; v >= 0; v--) { cum += hist[v]; if (cum > clip) { hi = v; break; } }
+    if (hi - lo < 24) return; // already flat or very low contrast; leave it
+    const scale = 255 / (hi - lo);
+    for (let i = 0; i < n; i++) {
+      const v = (gray[i] - lo) * scale;
+      gray[i] = v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+    if (rgb) {
+      for (let i = 0; i < rgb.length; i++) {
+        const v = (rgb[i] - lo) * scale;
+        rgb[i] = v < 0 ? 0 : v > 255 ? 255 : v;
+      }
+    }
+  }
+
+  function blurH3(src, dst, w, h) {
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      for (let x = 0; x < w; x++) {
+        const xm2 = (row + (x < 2 ? 0 : x - 2)) * 3;
+        const xm1 = (row + (x < 1 ? 0 : x - 1)) * 3;
+        const xc = (row + x) * 3;
+        const xp1 = (row + (x > w - 2 ? w - 1 : x + 1)) * 3;
+        const xp2 = (row + (x > w - 3 ? w - 1 : x + 2)) * 3;
+        for (let k = 0; k < 3; k++) {
+          dst[xc + k] = (src[xm2 + k] + 4 * src[xm1 + k] + 6 * src[xc + k] + 4 * src[xp1 + k] + src[xp2 + k]) / 16;
+        }
+      }
+    }
+  }
+
+  function blurV3(src, dst, w, h) {
+    for (let y = 0; y < h; y++) {
+      const ym2 = (y < 2 ? 0 : y - 2) * w;
+      const ym1 = (y < 1 ? 0 : y - 1) * w;
+      const yc = y * w;
+      const yp1 = (y > h - 2 ? h - 1 : y + 1) * w;
+      const yp2 = (y > h - 3 ? h - 1 : y + 2) * w;
+      for (let x = 0; x < w; x++) {
+        const c = (yc + x) * 3;
+        const cM2 = (ym2 + x) * 3, cM1 = (ym1 + x) * 3, cP1 = (yp1 + x) * 3, cP2 = (yp2 + x) * 3;
+        for (let k = 0; k < 3; k++) {
+          dst[c + k] = (src[cM2 + k] + 4 * src[cM1 + k] + 6 * src[c + k] + 4 * src[cP1 + k] + src[cP2 + k]) / 16;
+        }
+      }
+    }
+  }
+
+  // Smallest edge value that keeps at most `frac` of all pixels at or above it.
+  function edgeThreshold(mag, frac) {
+    const BINS = 1024;
+    const hist = new Uint32Array(BINS);
+    const n = mag.length;
+    for (let i = 0; i < n; i++) {
+      let b = (mag[i] * 0.25) | 0;
+      if (b >= BINS) b = BINS - 1;
+      hist[b]++;
+    }
+    const target = Math.max(1, Math.floor(n * frac));
+    let acc = 0;
+    for (let b = BINS - 1; b >= 0; b--) {
+      acc += hist[b];
+      if (acc >= target) return (b + 1) * 4;
+    }
+    return 4096;
+  }
+
+  // Grow (or shrink) every ink line by r pixels; done in two passes so it stays fast.
+  function dilateMask(src, dst, tmp, w, h, r) {
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      for (let x = 0; x < w; x++) {
+        const x0 = x - r < 0 ? 0 : x - r, x1 = x + r >= w ? w - 1 : x + r;
+        let v = 0;
+        for (let k = x0; k <= x1; k++) if (src[row + k]) { v = 1; break; }
+        tmp[row + x] = v;
+      }
+    }
+    for (let y = 0; y < h; y++) {
+      const y0 = y - r < 0 ? 0 : y - r, y1 = y + r >= h ? h - 1 : y + r;
+      for (let x = 0; x < w; x++) {
+        let v = 0;
+        for (let k = y0; k <= y1; k++) if (tmp[k * w + x]) { v = 1; break; }
+        dst[y * w + x] = v;
+      }
+    }
+  }
+
+  function erodeMask(src, dst, tmp, w, h, r) {
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      for (let x = 0; x < w; x++) {
+        const x0 = x - r < 0 ? 0 : x - r, x1 = x + r >= w ? w - 1 : x + r;
+        let v = 1;
+        for (let k = x0; k <= x1; k++) if (!src[row + k]) { v = 0; break; }
+        tmp[row + x] = v;
+      }
+    }
+    for (let y = 0; y < h; y++) {
+      const y0 = y - r < 0 ? 0 : y - r, y1 = y + r >= h ? h - 1 : y + r;
+      for (let x = 0; x < w; x++) {
+        let v = 1;
+        for (let k = y0; k <= y1; k++) if (!tmp[k * w + x]) { v = 0; break; }
+        dst[y * w + x] = v;
+      }
+    }
+  }
+
+  // Give every pixel the number of its closest palette colour.
+  function nearestLabels(rgb, n, pr, pg, pb) {
+    const K = pr.length;
+    const labels = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      const r = rgb[i * 3], g = rgb[i * 3 + 1], b = rgb[i * 3 + 2];
+      let best = 0, bd = Infinity;
+      for (let k = 0; k < K; k++) {
+        const dr = r - pr[k], dg = g - pg[k], db = b - pb[k];
+        const d = dr * dr + dg * dg + db * db;
+        if (d < bd) { bd = d; best = k; }
+      }
+      labels[i] = best;
+    }
+    return labels;
+  }
+
+  // Smooth the labels: each pixel takes the most common label in its 3x3 block.
+  // This removes grain and turns the picture into clean colour areas.
+  function smoothLabels(src, w, h, K, passes) {
+    const n = w * h;
+    let a = src, b = new Uint8Array(n);
+    const counts = new Int32Array(K);
+    for (let p = 0; p < passes; p++) {
+      for (let y = 0; y < h; y++) {
+        const y0 = y > 0 ? y - 1 : 0, y1 = y < h - 1 ? y + 1 : h - 1;
+        for (let x = 0; x < w; x++) {
+          const x0 = x > 0 ? x - 1 : 0, x1 = x < w - 1 ? x + 1 : w - 1;
+          counts.fill(0);
+          for (let yy = y0; yy <= y1; yy++) {
+            const row = yy * w;
+            for (let xx = x0; xx <= x1; xx++) counts[a[row + xx]]++;
+          }
+          let best = a[y * w + x], bc = -1;
+          for (let k = 0; k < K; k++) {
+            if (counts[k] > bc) { bc = counts[k]; best = k; }
+          }
+          b[y * w + x] = best;
+        }
+      }
+      const t = a; a = b; b = t;
+    }
+    return a;
+  }
+
+  // Merge small colour areas into the colour around them, so a photo turns into
+  // a few clean sections instead of thousands of tiny pieces.
+  function mergeSmallLabels(lab, w, h, K, minArea) {
+    const n = w * h;
+    const seen = new Uint8Array(n);
+    const comp = new Int32Array(n);
+    const touch = new Int32Array(K);
+    for (let round = 0; round < 3; round++) {
+      seen.fill(0);
+      let changed = false;
+      for (let start = 0; start < n; start++) {
+        if (seen[start]) continue;
+        const L = lab[start];
+        let head = 0, tail = 0;
+        seen[start] = 1;
+        comp[tail++] = start;
+        touch.fill(0);
+        while (head < tail) {
+          const i = comp[head++];
+          const x = i % w, y = (i / w) | 0;
+          let j;
+          j = x > 0 ? i - 1 : -1;
+          if (j >= 0) { if (lab[j] === L) { if (!seen[j]) { seen[j] = 1; comp[tail++] = j; } } else touch[lab[j]]++; }
+          j = x < w - 1 ? i + 1 : -1;
+          if (j >= 0) { if (lab[j] === L) { if (!seen[j]) { seen[j] = 1; comp[tail++] = j; } } else touch[lab[j]]++; }
+          j = y > 0 ? i - w : -1;
+          if (j >= 0) { if (lab[j] === L) { if (!seen[j]) { seen[j] = 1; comp[tail++] = j; } } else touch[lab[j]]++; }
+          j = y < h - 1 ? i + w : -1;
+          if (j >= 0) { if (lab[j] === L) { if (!seen[j]) { seen[j] = 1; comp[tail++] = j; } } else touch[lab[j]]++; }
+        }
+        if (tail < minArea && tail < n) {
+          let best = -1, bc = 0;
+          for (let k = 0; k < K; k++) if (k !== L && touch[k] > bc) { bc = touch[k]; best = k; }
+          if (best >= 0) {
+            for (let k = 0; k < tail; k++) lab[comp[k]] = best;
+            changed = true;
+          }
+        }
+      }
+      if (!changed) break;
+      lab = smoothLabels(lab, w, h, K, 1);
+    }
+    return lab;
+  }
+
+  // Make clean, closed outlines.
+  // - A clean drawing (bright paper with thin dark strokes) keeps its own
+  //   strokes as ink, so no part of a drawn line is lost or doubled.
+  // - A photo is split into palette colour areas; each border between two
+  //   areas becomes a line, so every colour area is fully closed.
+  // Then small gaps are closed, the lines are made solid, and any area that
+  // still holds two clearly different colour groups gets its missing line.
+  function makeLineArt(smooth, w, h, strength, palette) {
+    const n = w * h;
+    const raw = smooth.raw || smooth.rgb;
+    const t = clamp(strength / 100, 0, 1);
+
+    const pr = [], pg = [], pb = [];
+    if (palette && palette.length) {
+      for (const hex of palette) {
+        if (typeof hex !== "string" || hex.charAt(0) !== "#") continue;
+        const col = hexToRgb(hex);
+        pr.push(col[0]); pg.push(col[1]); pb.push(col[2]);
+      }
+    }
+    const K = pr.length;
+
+    // colour group of every pixel (on the softened, levelled picture) - used
+    // to find and repair missing lines
+    let labels = null;
+    if (K > 1) labels = nearestLabels(smooth.rgb, n, pr, pg, pb);
+
+    // 1) Is this a clean drawing? Bright paper and thin dark strokes.
+    const rawGray = new Float32Array(n);
+    const hist = new Uint32Array(256);
+    for (let i = 0; i < n; i++) {
+      const v = 0.299 * raw[i * 3] + 0.587 * raw[i * 3 + 1] + 0.114 * raw[i * 3 + 2];
+      rawGray[i] = v;
+      let b = v | 0;
+      if (b < 0) b = 0; else if (b > 255) b = 255;
+      hist[b]++;
+    }
+    let cum = 0, paper = 255;
+    for (let v = 0; v < 256; v++) { cum += hist[v]; if (cum >= n * 0.85) { paper = v; break; } }
+
+    // light lines: only the dark core of a stroke; bold lines: more of the stroke
+    const darkThresh = Math.min(170, paper - (45 + (1 - t) * 95));
+    const dark = new Uint8Array(n);
+    let darkCount = 0;
+    for (let i = 0; i < n; i++) {
+      const r = raw[i * 3], g = raw[i * 3 + 1], b = raw[i * 3 + 2];
+      const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+      if (rawGray[i] < darkThresh && mx - mn < 90) { dark[i] = 1; darkCount++; }
+    }
+    // a drawing has a few flat colours (paper plus fills) that cover almost
+    // the whole picture; a photo has colours that change everywhere.
+    // An illustration with a dark background still has crisp inked outlines:
+    // sharp light/dark steps that are rare in a photo.
+    let isDrawing = false;
+    if (K > 1 && paper >= 160) {
+      if (darkCount >= n * 0.003 && darkCount <= n * 0.32) {
+        const er = new Uint8Array(n), etmp = new Uint8Array(n);
+        erodeMask(dark, er, etmp, w, h, Math.max(2, Math.round(Math.min(w, h) * 0.012)));
+        let left = 0;
+        for (let i = 0; i < n; i++) left += er[i];
+        if (left <= darkCount * 0.12) isDrawing = true;
+      }
+      if (!isDrawing) {
+        const bins = new Int32Array(4096);
+        for (let i = 0; i < n; i++) {
+          const r = raw[i * 3] >> 4, g = raw[i * 3 + 1] >> 4, b = raw[i * 3 + 2] >> 4;
+          bins[(r << 8) | (g << 4) | b]++;
+        }
+        let top4 = 0;
+        for (let q = 0; q < 4; q++) {
+          let bi = 0, bv = 0;
+          for (let b = 0; b < 4096; b++) if (bins[b] > bv) { bv = bins[b]; bi = b; }
+          top4 += bv;
+          bins[bi] = 0;
+        }
+        if (top4 >= n * 0.85) isDrawing = true;
+      }
+    }
+    if (!isDrawing && K > 1 && paper < 160) {
+      let sharp = 0;
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const i = y * w + x;
+          const gx = rawGray[i + 1] - rawGray[i - 1], gy = rawGray[i + w] - rawGray[i - w];
+          if (gx * gx + gy * gy > 100 * 100) sharp++;
+        }
+      }
+      if (sharp >= n * 0.005) isDrawing = true;
+    }
+
+    const mark = new Uint8Array(n);
+    if (isDrawing) {
+      // keep the drawn strokes as they are
+      if (paper >= 160) {
+        mark.set(dark);
+      } else {
+        // dark-background illustration: a line is a dark pixel that is clearly
+        // darker than the colours around it (a box mean of the picture)
+        const I = new Float64Array((w + 1) * (h + 1));
+        for (let y = 0; y < h; y++) {
+          let row = 0;
+          for (let x = 0; x < w; x++) {
+            row += rawGray[y * w + x];
+            I[(y + 1) * (w + 1) + x + 1] = I[y * (w + 1) + x + 1] + row;
+          }
+        }
+        const R = Math.max(4, Math.round(Math.min(w, h) * 0.02));
+        for (let y = 0; y < h; y++) {
+          const y0 = y > R ? y - R : 0, y1 = y + R < h ? y + R : h - 1;
+          for (let x = 0; x < w; x++) {
+            const x0 = x > R ? x - R : 0, x1 = x + R < w ? x + R : w - 1;
+            const sum = I[(y1 + 1) * (w + 1) + x1 + 1] - I[y0 * (w + 1) + x1 + 1] - I[(y1 + 1) * (w + 1) + x0] + I[y0 * (w + 1) + x0];
+            const bg = sum / ((y1 - y0 + 1) * (x1 - x0 + 1));
+            const i = y * w + x;
+            if (rawGray[i] < bg - 38 && rawGray[i] < 90) mark[i] = 1;
+          }
+        }
+      }
+      // a thin area of one strong colour is an outline drawn in that colour:
+      // make it solid ink, so it stays one line and not two lines around it
+      if (K > 1) {
+        let sr = 0, sg = 0, sb = 0, sc = 0;
+        for (let i = 0; i < n; i++) {
+          if (rawGray[i] >= paper - 6) { sr += raw[i * 3]; sg += raw[i * 3 + 1]; sb += raw[i * 3 + 2]; sc++; }
+        }
+        const pr0 = sc ? sr / sc : 255, pg0 = sc ? sg / sc : 255, pb0 = sc ? sb / sc : 255;
+        const rawLab = nearestLabels(raw, n, pr, pg, pb);
+        const cnt = new Int32Array(K);
+        for (let i = 0; i < n; i++) cnt[rawLab[i]]++;
+        const isColLine = new Uint8Array(K);
+        const erR = Math.max(2, Math.round(Math.min(w, h) * 0.01));
+        const lmask = new Uint8Array(n), ler = new Uint8Array(n), ltmp = new Uint8Array(n);
+        for (let k = 0; k < K; k++) {
+          const lum = 0.299 * pr[k] + 0.587 * pg[k] + 0.114 * pb[k];
+          if (lum < 70) continue;            // dark lines are already in `dark`
+          if (cnt[k] === 0 || cnt[k] > n * 0.15) continue;
+          const away = Math.max(Math.abs(pr[k] - pr0), Math.abs(pg[k] - pg0), Math.abs(pb[k] - pb0));
+          if (away < 90) continue;           // too close to the paper: anti-aliased edge
+          const chroma = Math.max(pr[k], pg[k], pb[k]) - Math.min(pr[k], pg[k], pb[k]);
+          if (chroma < 100) continue;        // brown and grey lines are already in `dark`
+          for (let i = 0; i < n; i++) lmask[i] = rawLab[i] === k ? 1 : 0;
+          erodeMask(lmask, ler, ltmp, w, h, erR);
+          let left = 0;
+          for (let i = 0; i < n; i++) left += ler[i];
+          if (left <= cnt[k] * 0.05) isColLine[k] = 1;
+        }
+        for (let i = 0; i < n; i++) if (isColLine[rawLab[i]]) mark[i] = 1;
+      }
+      // and draw a line where two flat colours meet with no dark line between
+      // them (a coloured outline, or a gap in the ink line). Only for drawings
+      // on white paper; in a dark-background illustration the ink outlines are
+      // enough, and colour labels in a glow or a gradient would add noise.
+      // only when the picture has real colour fills. A plain line sketch on white
+      // paper has grey edge tones in its palette too; joining those would draw
+      // extra lines beside every stroke and make the lines fat.
+      let hasFlatColour = false;
+      if (K > 1 && labels) {
+        const labCnt = new Int32Array(K);
+        for (let i = 0; i < n; i++) labCnt[labels[i]]++;
+        for (let k = 0; k < K; k++) {
+          const ch = Math.max(pr[k], pg[k], pb[k]) - Math.min(pr[k], pg[k], pb[k]);
+          if (ch >= 60 && labCnt[k] >= n * 0.005) hasFlatColour = true;
+        }
+      }
+      if (K > 1 && labels && paper >= 160 && hasFlatColour) {
+        const sr = smooth.rgb;
+        const minJump = 36 * 36;
+        const isLineCol = new Uint8Array(K);
+        for (let k = 0; k < K; k++) {
+          const lum = 0.299 * pr[k] + 0.587 * pg[k] + 0.114 * pb[k];
+          if (lum < 70) isLineCol[k] = 1;
+        }
+        // draw a line where two flat colours meet with no dark line between
+        // them (a coloured outline, or a gap in the ink line)
+        const jump = (a, b) => {
+          const dr = sr[a * 3] - sr[b * 3], dg = sr[a * 3 + 1] - sr[b * 3 + 1], db = sr[a * 3 + 2] - sr[b * 3 + 2];
+          return dr * dr + dg * dg + db * db;
+        };
+        for (let y = 0; y < h; y++) {
+          const row = y * w;
+          for (let x = 0; x < w; x++) {
+            const i = row + x, a = labels[i];
+            if (isLineCol[a]) continue;
+            if (x < w - 1) {
+              const j = i + 1, c = labels[j];
+              if (c !== a && !isLineCol[c] && jump(i, j) > minJump) { mark[i] = 1; mark[j] = 1; }
+            }
+            if (y < h - 1) {
+              const j = i + w, c = labels[j];
+              if (c !== a && !isLineCol[c] && jump(i, j) > minJump) { mark[i] = 1; mark[j] = 1; }
+            }
+          }
+        }
+      }
+    } else {
+      // 2) Photo: real outlines where brightness or colour changes sharply, like a
+      //    sketch of the picture. Soften the photo first, so grass and fur grain
+      //    do not turn into lines, then keep thin edge ridges and join the weak
+      //    parts of a line to the strong parts.
+      const rgb = smooth.rgb;
+      const soft = new Float32Array(rgb);
+      const stmp = new Float32Array(n * 3);
+      for (let p = 0; p < 2; p++) {
+        blurH3(soft, stmp, w, h);
+        blurV3(stmp, soft, w, h);
+      }
+      const mag = new Float32Array(n);
+      const dir = new Uint8Array(n);
+      for (let y = 1; y < h - 1; y++) {
+        const row = y * w;
+        for (let x = 1; x < w - 1; x++) {
+          const i = row + x, c = i * 3;
+          let sum = 0, lgx = 0, lgy = 0;
+          for (let k = 0; k < 3; k++) {
+            const o = c + k;
+            const tl = soft[o - w * 3 - 3], tc = soft[o - w * 3], tr = soft[o - w * 3 + 3];
+            const ml = soft[o - 3], mr = soft[o + 3];
+            const bl = soft[o + w * 3 - 3], bc = soft[o + w * 3], br = soft[o + w * 3 + 3];
+            const gx = (3 * tl + 10 * ml + 3 * bl) - (3 * tr + 10 * mr + 3 * br);
+            const gy = (3 * tl + 10 * tc + 3 * tr) - (3 * bl + 10 * bc + 3 * br);
+            sum += gx * gx + gy * gy;
+            const wk = k === 0 ? 0.299 : (k === 1 ? 0.587 : 0.114);
+            lgx += wk * gx;
+            lgy += wk * gy;
+          }
+          mag[i] = Math.sqrt(sum / 3) / 16;
+          const ax = Math.abs(lgx), ay = Math.abs(lgy);
+          dir[i] = ay < ax * 0.4142 ? 0 : (ax < ay * 0.4142 ? 2 : ((lgx * lgy > 0) ? 1 : 3));
+        }
+      }
+      // keep only the top of each edge ridge, so every line is thin
+      const ridge = new Float32Array(n);
+      for (let y = 1; y < h - 1; y++) {
+        const row = y * w;
+        for (let x = 1; x < w - 1; x++) {
+          const i = row + x, m = mag[i];
+          if (m <= 0) continue;
+          const d = dir[i];
+          const a = d === 0 ? i - 1 : (d === 2 ? i - w : (d === 1 ? i - w - 1 : i - w + 1));
+          const b2 = d === 0 ? i + 1 : (d === 2 ? i + w : (d === 1 ? i + w + 1 : i + w - 1));
+          if (m >= mag[a] && m > mag[b2]) ridge[i] = m;
+        }
+      }
+      const hiBase = (0.27 - 0.21 * t) * 255;
+      const loBase = (0.115 - 0.085 * t) * 255;
+      const hi = Math.max(hiBase, edgeThreshold(ridge, 0.03));
+      const lo = Math.max(loBase, hi * 0.45, edgeThreshold(ridge, 0.07));
+      // hysteresis: weak ridge pixels join the line when they touch a strong one
+      const hq = new Int32Array(n);
+      let hHead = 0, hTail = 0;
+      for (let i = 0; i < n; i++) if (ridge[i] >= hi) { mark[i] = 1; hq[hTail++] = i; }
+      while (hHead < hTail) {
+        const i = hq[hHead++];
+        const x = i % w, y = (i / w) | 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          const ny = y + dy;
+          if (ny < 0 || ny >= h) continue;
+          for (let dx = -1; dx <= 1; dx++) {
+            if (dx === 0 && dy === 0) continue;
+            const nx = x + dx;
+            if (nx < 0 || nx >= w) continue;
+            const j = ny * w + nx;
+            if (!mark[j] && ridge[j] >= lo) { mark[j] = 1; hq[hTail++] = j; }
+          }
+        }
+      }
+      // keep small dark details (eyes, noses, buttons) as ink, so faces are not blank
+      {
+        const I = new Float64Array((w + 1) * (h + 1));
+        for (let y = 0; y < h; y++) {
+          let row = 0;
+          for (let x = 0; x < w; x++) { row += rawGray[y * w + x]; I[(y + 1) * (w + 1) + x + 1] = I[y * (w + 1) + x + 1] + row; }
+        }
+        const R = Math.max(5, Math.round(Math.min(w, h) * 0.03));
+        const det = new Uint8Array(n);
+        for (let y = 0; y < h; y++) {
+          const y0 = y > R ? y - R : 0, y1 = y + R < h ? y + R : h - 1;
+          for (let x = 0; x < w; x++) {
+            const x0 = x > R ? x - R : 0, x1 = x + R < w ? x + R : w - 1;
+            const sum = I[(y1 + 1) * (w + 1) + x1 + 1] - I[y0 * (w + 1) + x1 + 1] - I[(y1 + 1) * (w + 1) + x0] + I[y0 * (w + 1) + x0];
+            const bg = sum / ((y1 - y0 + 1) * (x1 - x0 + 1));
+            const i = y * w + x;
+            if (rawGray[i] < bg - 55 && rawGray[i] < 70 && bg > 100) det[i] = 1;
+          }
+        }
+        // keep only compact dark blobs of a useful size (not edge noise, not big shadows)
+        const vis = new Uint8Array(n), comp = new Int32Array(n);
+        for (let s = 0; s < n; s++) {
+          if (!det[s] || vis[s]) continue;
+          let hd = 0, tl = 0, minx = w, maxx = 0, miny = h, maxy = 0;
+          vis[s] = 1;
+          comp[tl++] = s;
+          while (hd < tl) {
+            const j = comp[hd++];
+            const x = j % w, y = (j / w) | 0;
+            if (x < minx) minx = x;
+            if (x > maxx) maxx = x;
+            if (y < miny) miny = y;
+            if (y > maxy) maxy = y;
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+              const nx = x + dx, ny = y + dy;
+              if ((!dx && !dy) || nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+              const k = ny * w + nx;
+              if (det[k] && !vis[k]) { vis[k] = 1; comp[tl++] = k; }
+            }
+          }
+          const bbox = (maxx - minx + 1) * (maxy - miny + 1);
+          // only compact blobs (eyes, noses): jagged dark gaps in leaves stay open
+          if (tl >= Math.max(20, Math.round(n * 0.00006)) && tl <= n * 0.004 && tl >= bbox * 0.45) {
+            for (let k = 0; k < tl; k++) mark[comp[k]] = 1;
+          }
+        }
+      }
+      // Close every open area: draw a line where two cleaned colour zones meet.
+      // The zones are built from the softened picture and small pieces are merged
+      // into their neighbours, so the lines are long smooth curves, not specks.
+      if (K > 1) {
+        let rl = nearestLabels(soft, n, pr, pg, pb);
+        rl = smoothLabels(rl, w, h, K, 4);
+        for (let q = 0; q < 2; q++) rl = mergeSmallLabels(rl, w, h, K, Math.round(n * 0.02));
+        rl = smoothLabels(rl, w, h, K, 2);
+        for (let y = 0; y < h; y++) {
+          const row = y * w;
+          for (let x = 0; x < w; x++) {
+            const i = row + x, a = rl[i];
+            if (x < w - 1 && rl[i + 1] !== a) mark[i] = 1;
+            if (y < h - 1 && rl[i + w] !== a) mark[i] = 1;
+          }
+        }
+      }
+    }
+
+    // A dark-background illustration can have one big open area with a wide
+    // range of colours inside (for example the swirling galaxy in an orb).
+    // Add soft inner lines from the cleaned colour areas, so that area is not
+    // painted with one flat colour.
+    if (isDrawing && paper < 160 && K > 1) {
+      let rl = smoothLabels(nearestLabels(raw, n, pr, pg, pb), w, h, K, 2);
+      rl = mergeSmallLabels(rl, w, h, K, Math.max(300, Math.round(n * 0.0025)));
+      rl = smoothLabels(rl, w, h, K, 2);
+      const vis = new Uint8Array(n);
+      const q = new Int32Array(n);
+      for (let start = 0; start < n; start++) {
+        if (mark[start] || vis[start]) continue;
+        let head = 0, tail = 0;
+        vis[start] = 1;
+        q[tail++] = start;
+        let lo = 255, hi = 0, lit = 0;
+        while (head < tail) {
+          const j = q[head++];
+          const v = rawGray[j];
+          if (v < lo) lo = v;
+          if (v > hi) hi = v;
+          if (v > 150) lit++;
+          const x = j % w, y = (j / w) | 0;
+          if (x > 0) { const k = j - 1; if (!mark[k] && !vis[k]) { vis[k] = 1; q[tail++] = k; } }
+          if (x < w - 1) { const k = j + 1; if (!mark[k] && !vis[k]) { vis[k] = 1; q[tail++] = k; } }
+          if (y > 0) { const k = j - w; if (!mark[k] && !vis[k]) { vis[k] = 1; q[tail++] = k; } }
+          if (y < h - 1) { const k = j + w; if (!mark[k] && !vis[k]) { vis[k] = 1; q[tail++] = k; } }
+        }
+        if (tail < Math.round(n * 0.004) || hi - lo < 100 || lit < tail * 0.05) continue;
+        for (let k = 0; k < tail; k++) {
+          const j = q[k];
+          const x = j % w, y = (j / w) | 0;
+          if (x < w - 1) { const m = j + 1; if (!mark[m] && rl[m] !== rl[j]) mark[j] = 1; }
+          if (y < h - 1) { const m = j + w; if (!mark[m] && rl[m] !== rl[j]) mark[j] = 1; }
+        }
+      }
+    }
+
+    // remove tiny specks that are too small to colour in
+    const seen = new Uint8Array(n);
+    const comp = new Int32Array(n);
+    const minSize = isDrawing ? Math.max(12, Math.round(n / 60000)) : Math.max(60, Math.round(n / 12000));
+    for (let start = 0; start < n; start++) {
+      if (!mark[start] || seen[start]) continue;
+      let cHead = 0, cTail = 0;
+      seen[start] = 1;
+      comp[cTail++] = start;
+      while (cHead < cTail) {
+        const i = comp[cHead++];
+        const x = i % w, y = (i / w) | 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          const ny = y + dy;
+          if (ny < 0 || ny >= h) continue;
+          for (let dx = -1; dx <= 1; dx++) {
+            if (dx === 0 && dy === 0) continue;
+            const nx = x + dx;
+            if (nx < 0 || nx >= w) continue;
+            const j = ny * w + nx;
+            if (mark[j] && !seen[j]) { seen[j] = 1; comp[cTail++] = j; }
+          }
+        }
+      }
+      if (cTail < minSize) for (let k = 0; k < cTail; k++) mark[comp[k]] = 0;
+    }
+
+    // close small gaps in the lines, then make every line solid and thick enough
+    const b = new Uint8Array(n);
+    const tmp = new Uint8Array(n);
+    const closeR = isDrawing
+      ? Math.max(1, Math.min(2, Math.round(Math.min(w, h) / 500)))
+      : Math.max(1, Math.min(2, Math.round(Math.min(w, h) / 600)));
+    dilateMask(mark, b, tmp, w, h, closeR);
+    erodeMask(b, mark, tmp, w, h, closeR);
+    const thickR = isDrawing ? 1 : Math.max(1, Math.min(2, Math.round(Math.min(w, h) / 900)));
+    dilateMask(mark, b, tmp, w, h, thickR);
+
+    // Narrow channels between two ink lines let a fill leak from one area into
+    // another (for example a table top that leaks into the sky beside a stand).
+    // Seal every open pixel that has ink close by on two opposite sides.
+    if (isDrawing && paper < 160) {
+      // Number the ink strokes, then only seal a channel between two DIFFERENT
+      // strokes (a line that stops just before another line). Space between two
+      // arms of one stroke is left open, so small shapes stay clean.
+      const comp = new Int32Array(n).fill(-1);
+      const queue = new Int32Array(n);
+      let nComp = 0;
+      for (let start = 0; start < n; start++) {
+        if (!b[start] || comp[start] >= 0) continue;
+        let head = 0, tail = 0;
+        comp[start] = nComp;
+        queue[tail++] = start;
+        while (head < tail) {
+          const j = queue[head++];
+          const x = j % w, y = (j / w) | 0;
+          for (let dy = -1; dy <= 1; dy++) {
+            const ny = y + dy;
+            if (ny < 0 || ny >= h) continue;
+            for (let dx = -1; dx <= 1; dx++) {
+              const nx = x + dx;
+              if ((dx === 0 && dy === 0) || nx < 0 || nx >= w) continue;
+              const k = ny * w + nx;
+              if (b[k] && comp[k] < 0) { comp[k] = nComp; queue[tail++] = k; }
+            }
+          }
+        }
+        nComp++;
+      }
+      const d = Math.max(3, Math.round(Math.min(w, h) * 0.01));
+      const seal = new Uint8Array(n);
+      const upId = new Int32Array(n);
+      for (let x = 0; x < w; x++) {
+        let du = d + 1, idu = -1;
+        for (let y = 0; y < h; y++) {
+          const i = y * w + x;
+          if (b[i]) { du = 0; idu = comp[i]; upId[i] = -1; }
+          else { du++; upId[i] = du <= d ? idu : -1; }
+        }
+        let dd = d + 1, idd = -1;
+        for (let y = h - 1; y >= 0; y--) {
+          const i = y * w + x;
+          if (b[i]) { dd = 0; idd = comp[i]; }
+          else { dd++; if (dd <= d && upId[i] >= 0 && idd >= 0 && upId[i] !== idd) seal[i] = 1; }
+        }
+      }
+      const leftId = new Int32Array(w);
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+        let dl = d + 1, idl = -1;
+        for (let x = 0; x < w; x++) {
+          const i = row + x;
+          if (b[i]) { dl = 0; idl = comp[i]; leftId[x] = -1; }
+          else { dl++; leftId[x] = dl <= d ? idl : -1; }
+        }
+        let dr = d + 1, idr = -1;
+        for (let x = w - 1; x >= 0; x--) {
+          const i = row + x;
+          if (b[i]) { dr = 0; idr = comp[i]; }
+          else { dr++; if (dr <= d && leftId[x] >= 0 && idr >= 0 && leftId[x] !== idr) seal[i] = 1; }
+        }
+      }
+      for (let i = 0; i < n; i++) if (seal[i]) b[i] = 1;
+    }
+
+    // Add missing lines: check every open area of the finished drawing. If one
+    // area still holds two clearly different colour groups, the line between
+    // them was missed. Draw that line now, so every colour group is closed.
+    if (K > 1 && labels && (paper >= 160 || !isDrawing)) {
+      const flag = new Uint8Array(n); // 0 new, 1 checked, 2 new line, 3 in this area
+      const q = new Int32Array(n);
+      const minArea = Math.max(400, Math.round(n * 0.0015));
+      const counts = new Int32Array(K);
+      const edgeCounts = new Int32Array(K);
+      const bigSet = new Uint8Array(K);
+      let budget = Math.round(n * 0.02); // do not let the repair turn a photo into a black page
+      for (let start = 0; start < n; start++) {
+        if (b[start] || flag[start]) continue;
+        let head = 0, tail = 0;
+        flag[start] = 1;
+        q[tail++] = start;
+        counts.fill(0);
+        while (head < tail) {
+          const j = q[head++];
+          counts[labels[j]]++;
+          const x = j % w, y = (j / w) | 0;
+          if (x > 0) { const k = j - 1; if (!b[k] && !flag[k]) { flag[k] = 1; q[tail++] = k; } }
+          if (x < w - 1) { const k = j + 1; if (!b[k] && !flag[k]) { flag[k] = 1; q[tail++] = k; } }
+          if (y > 0) { const k = j - w; if (!b[k] && !flag[k]) { flag[k] = 1; q[tail++] = k; } }
+          if (y < h - 1) { const k = j + w; if (!b[k] && !flag[k]) { flag[k] = 1; q[tail++] = k; } }
+        }
+        if (tail < minArea) continue;
+        bigSet.fill(0);
+        let bigCount = 0;
+        for (let k = 0; k < K; k++) if (counts[k] >= tail * 0.12) { bigSet[k] = 1; bigCount++; }
+        if (bigCount < 2 || budget <= 0) continue;
+        let need = false;
+        for (let a = 0; a < K && !need; a++) {
+          if (!bigSet[a]) continue;
+          for (let c = a + 1; c < K; c++) {
+            if (!bigSet[c]) continue;
+            const dr = pr[a] - pr[c], dg = pg[a] - pg[c], db = pb[a] - pb[c];
+            if (dr * dr + dg * dg + db * db > 55 * 55) { need = true; break; }
+          }
+        }
+        if (!need) continue;
+        for (let k = 0; k < tail; k++) flag[q[k]] = 3;
+        // Only split clean colour blobs (a real missing line). In a busy photo the
+        // colours are mixed everywhere, so the groups look ragged; leave those alone.
+        edgeCounts.fill(0);
+        for (let k = 0; k < tail; k++) {
+          const j = q[k], lj = labels[j];
+          const x = j % w, y = (j / w) | 0;
+          if (x < w - 1) { const m = j + 1; if (flag[m] === 3 && labels[m] !== lj) { edgeCounts[lj]++; edgeCounts[labels[m]]++; } }
+          if (y < h - 1) { const m = j + w; if (flag[m] === 3 && labels[m] !== lj) { edgeCounts[lj]++; edgeCounts[labels[m]]++; } }
+        }
+        let clean = true;
+        for (let k = 0; k < K; k++) if (bigSet[k] && edgeCounts[k] > counts[k] * 0.2) { clean = false; break; }
+        let add = 0;
+        if (clean) {
+          // mark the border between the colour groups inside this area
+          for (let k = 0; k < tail; k++) {
+            const j = q[k];
+            if (!bigSet[labels[j]]) continue;
+            const x = j % w, y = (j / w) | 0;
+            if (x < w - 1) {
+              const m = j + 1;
+              if (flag[m] === 3 && labels[m] !== labels[j] && bigSet[labels[m]]) {
+                if (flag[j] !== 2) { flag[j] = 2; add++; }
+                if (flag[m] !== 2) { flag[m] = 2; add++; }
+              }
+            }
+            if (y < h - 1) {
+              const m = j + w;
+              if (flag[m] === 3 && labels[m] !== labels[j] && bigSet[labels[m]]) {
+                if (flag[j] !== 2) { flag[j] = 2; add++; }
+                if (flag[m] !== 2) { flag[m] = 2; add++; }
+              }
+            }
+          }
+        }
+        for (let k = 0; k < tail; k++) { const j = q[k]; if (flag[j] === 3) flag[j] = 1; }
+        budget -= add;
+      }
+      for (let i = 0; i < n; i++) if (flag[i] === 2) b[i] = 1;
+    }
+
+    const cv = document.createElement("canvas");
+    cv.width = w;
+    cv.height = h;
+    const cc = cv.getContext("2d");
+    const out = cc.createImageData(w, h);
+    const d = out.data;
+    for (let i = 0, p = 0; i < n; i++, p += 4) {
+      const v = b[i] ? 21 : 255;
+      d[p] = v; d[p + 1] = v; d[p + 2] = v; d[p + 3] = 255;
+    }
+    cc.putImageData(out, 0, 0);
+    return cv;
+  }
+
+  /* =====================================================
+     PART 4: palette algorithm - find the hex codes
+     ===================================================== */
+  function extractPalette(source, sw, sh) {
+    const maxSide = 150;
+    const sc = Math.min(1, maxSide / Math.max(sw, sh));
+    const cw = Math.max(1, Math.round(sw * sc));
+    const ch = Math.max(1, Math.round(sh * sc));
+    const cv = document.createElement("canvas");
+    cv.width = cw;
+    cv.height = ch;
+    const cx = cv.getContext("2d", { willReadFrequently: true });
+    cx.fillStyle = "#ffffff";
+    cx.fillRect(0, 0, cw, ch);
+    cx.drawImage(source, 0, 0, cw, ch);
+    const data = cx.getImageData(0, 0, cw, ch).data;
+
+    // collect opaque, non-white pixels
+    const pts = [];
+    for (let p = 0; p < data.length; p += 4) {
+      const a = data[p + 3] / 255;
+      if (a < 0.5) continue;
+      const r = data[p], g = data[p + 1], b = data[p + 2];
+      if (r > 243 && g > 243 && b > 243) continue; // skip paper white
+      pts.push([r, g, b]);
+    }
+    if (pts.length === 0) return ["#B3202A", "#146B3A", "#C98A22", "#2F6FB0", "#F6C453"];
+
+    // k-means clustering, with a fixed (deterministic) start
+    const K = Math.min(8, pts.length);
+    let mr = 0, mg = 0, mb = 0;
+    for (const q of pts) { mr += q[0]; mg += q[1]; mb += q[2]; }
+    mr /= pts.length; mg /= pts.length; mb /= pts.length;
+    const centers = [];
+    let best = pts[0], bestD = Infinity;
+    for (const q of pts) {
+      const d = (q[0] - mr) ** 2 + (q[1] - mg) ** 2 + (q[2] - mb) ** 2;
+      if (d < bestD) { bestD = d; best = q; }
+    }
+    centers.push([best[0], best[1], best[2]]);
+    while (centers.length < K) {
+      let far = pts[0], farD = -1;
+      for (const q of pts) {
+        let md = Infinity;
+        for (const c of centers) {
+          const d = (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 + (q[2] - c[2]) ** 2;
+          if (d < md) md = d;
+        }
+        if (md > farD) { farD = md; far = q; }
+      }
+      if (farD <= 0) break;
+      centers.push([far[0], far[1], far[2]]);
+    }
+
+    const k = centers.length;
+    for (let iter = 0; iter < 10; iter++) {
+      const sr = new Float64Array(k), sg = new Float64Array(k), sb = new Float64Array(k), cnt = new Uint32Array(k);
+      for (const q of pts) {
+        let bi = 0, bd = Infinity;
+        for (let i = 0; i < k; i++) {
+          const c = centers[i];
+          const d = (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2 + (q[2] - c[2]) ** 2;
+          if (d < bd) { bd = d; bi = i; }
+        }
+        sr[bi] += q[0]; sg[bi] += q[1]; sb[bi] += q[2]; cnt[bi]++;
+      }
+      for (let i = 0; i < k; i++) {
+        if (cnt[i]) centers[i] = [sr[i] / cnt[i], sg[i] / cnt[i], sb[i] / cnt[i]];
+      }
+    }
+
+    // drop near-white clusters and near-duplicates
+    const out = [];
+    for (const c of centers) {
+      if (c[0] > 240 && c[1] > 240 && c[2] > 240) continue;
+      let dup = false;
+      for (const o of out) {
+        const d = (c[0] - o[0]) ** 2 + (c[1] - o[1]) ** 2 + (c[2] - o[2]) ** 2;
+        if (d < 400) { dup = true; break; }
+      }
+      if (!dup) out.push(c);
+    }
+    // sort dark to light, so the palette reads nicely
+    out.sort((a, b) => (0.299 * a[0] + 0.587 * a[1] + 0.114 * a[2]) - (0.299 * b[0] + 0.587 * b[1] + 0.114 * b[2]));
+    return out.slice(0, 8).map((c) => toHex(c[0], c[1], c[2]));
+  }
+
+  /* =====================================================
+     PART 5: interactive colouring (flood fill)
+     ===================================================== */
+  const packRGB = (r, g, b) => (0xff000000 | (b << 16) | (g << 8) | r) >>> 0;
+
+  function initColoring() {
+    if (!state.lineArt) return;
+    cancelAuto();
+    state.sections = null;
+    state.hlColourHex = null;
+    clearOverlay();
+    const w = state.w, h = state.h;
+    colorCanvas.width = w;
+    colorCanvas.height = h;
+    colorCanvas.style.aspectRatio = w + " / " + h;
+    const ctx = colorCanvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(state.lineArt, 0, 0);
+    state.colorCtx = ctx;
+    resetColoringData();
+    state.colorCanvasReady = true;
+  }
+
+  function resetColoringData() {
+    cancelAuto();
+    finishFillAnim();
+    const w = state.w, h = state.h;
+    state.colorCtx.drawImage(state.lineArt, 0, 0);
+    state.imgData = state.colorCtx.getImageData(0, 0, w, h);
+    state.packed = new Uint32Array(state.imgData.data.buffer);
+    state.stack = new Int32Array(w * h);
+    state.brushPx = Math.max(10, Math.round(w * 0.022));
+    state.tool = "fill";
+    fillBtn.classList.add("sel");
+    brushBtn.classList.remove("sel");
+    colorCanvas.style.touchAction = "manipulation";
+    updateWorkHint();
+    if (!state.ink || state.ink.length !== w * h) {
+      const lineData = state.lineArt.getContext("2d").getImageData(0, 0, w, h).data;
+      state.ink = new Uint8Array(w * h);
+      for (let i = 0, p = 0; i < w * h; i++, p += 4) state.ink[i] = lineData[p] < 128 ? 1 : 0;
+    }
+    state.undo = [];
+    state.undoDone = [];
+    if (state.sections) for (const s of state.sections.list) s.done = false;
+    state.hadColour = false;
+    updateToolButtons();
+  }
+
+  function updateToolButtons() {
+    undoBtn.disabled = state.undo.length === 0;
+    clearBtn.disabled = !state.hadColour;
+  }
+
+  // remember the state for undo (keep the last 8 changes)
+  function pushUndo() {
+    state.undo.push(new Uint32Array(state.packed));
+    if (state.undo.length > 8) state.undo.shift();
+    state.undoDone.push(state.sections ? state.sections.list.map((s) => s.done) : null);
+    if (state.undoDone.length > 8) state.undoDone.shift();
+  }
+
+  /* ---------- fill animation: the colour pours in from where you tap ---------- */
+  let fillRaf = null;
+  let fillJob = null; // { order, count, colour, done } while the colour is pouring in
+
+  // jump to the end of a fill that is still running (before the next change)
+  function finishFillAnim() {
+    if (!fillJob) return;
+    if (fillRaf) { cancelAnimationFrame(fillRaf); fillRaf = null; }
+    const job = fillJob;
+    fillJob = null;
+    const packed = state.packed;
+    for (let k = job.done; k < job.count; k++) packed[job.order[k]] = job.colour;
+    state.colorCtx.putImageData(state.imgData, 0, 0);
+  }
+
+  function showRipple(px, py, hex) {
+    if (reduceMotion) return;
+    const r = document.createElement("span");
+    r.className = "fill-ripple";
+    r.style.left = (px / state.w * 100) + "%";
+    r.style.top = (py / state.h * 100) + "%";
+    const col = hexToRgb(hex);
+    const light = 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2] > 150;
+    r.style.borderColor = light ? "#3a2017" : "#fff";
+    r.addEventListener("animationend", () => r.remove());
+    canvasWrap.appendChild(r);
+  }
+
+  // order[0..count) holds the area's pixels, nearest to the tap first. The new
+  // pixels are already in `packed` (so the state is final). Show the old pixels,
+  // then let the colour pour in wave by wave from the tap point.
+  function playFill(order, count, colour, tapPx, hex) {
+    if (fillRaf) { cancelAnimationFrame(fillRaf); fillRaf = null; }
+    fillJob = null;
+    if (reduceMotion || count < 24 || !state.undo.length) {
+      state.colorCtx.putImageData(state.imgData, 0, 0);
+      return;
+    }
+    const old = state.undo[state.undo.length - 1];
+    const packed = state.packed;
+    for (let k = 0; k < count; k++) packed[order[k]] = old[order[k]];
+    state.colorCtx.putImageData(state.imgData, 0, 0);
+    showRipple(tapPx % state.w, (tapPx / state.w) | 0, hex);
+    const dur = Math.min(520, 170 + count / 900);
+    const t0 = performance.now();
+    let shown = 0;
+    fillJob = { order: order, count: count, colour: colour, done: 0 };
+    function tick(now) {
+      fillRaf = null;
+      if (!fillJob) return;
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 2.2);      // quick start, soft landing
+      const want = Math.round(count * ease);
+      for (let k = shown; k < want; k++) packed[order[k]] = colour;
+      shown = want;
+      fillJob.done = shown;
+      state.colorCtx.putImageData(state.imgData, 0, 0);
+      if (p < 1) fillRaf = requestAnimationFrame(tick);
+      else { fillJob = null; updatePage(); }
+    }
+    fillRaf = requestAnimationFrame(tick);
+  }
+
+  function fillAt(i) {
+    const w = state.w, h = state.h;
+    if (!state.packed || i < 0 || i >= w * h) return;
+    if (state.ink[i]) return;                          // do not paint over outlines
+    const rgb = hexToRgb(state.current);
+    const cur = packRGB(rgb[0], rgb[1], rgb[2]);
+    const target = state.packed[i];
+    if (target === cur) return;
+    finishFillAnim();
+
+    pushUndo();
+
+    // walk the whole area first (BFS from the tap, so the list is in rings)
+    const packed = state.packed;
+    const ink = state.ink;
+    const queue = state.stack;
+    let head = 0, tail = 0;
+    queue[tail++] = i;
+    packed[i] = cur;
+    while (head < tail) {
+      const j = queue[head++];
+      const x = j % w;
+      const y = (j / w) | 0;
+      if (x > 0) { const k = j - 1; if (!ink[k] && packed[k] === target) { packed[k] = cur; queue[tail++] = k; } }
+      if (x < w - 1) { const k = j + 1; if (!ink[k] && packed[k] === target) { packed[k] = cur; queue[tail++] = k; } }
+      if (y > 0) { const k = j - w; if (!ink[k] && packed[k] === target) { packed[k] = cur; queue[tail++] = k; } }
+      if (y < h - 1) { const k = j + w; if (!ink[k] && packed[k] === target) { packed[k] = cur; queue[tail++] = k; } }
+    }
+
+    state.hadColour = true;
+    updateToolButtons();
+    updatePage();
+    playFill(queue, tail, cur, i, state.current);
+  }
+
+  function canvasPoint(e) {
+    const rect = colorCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    return {
+      x: (e.clientX - rect.left) * state.w / rect.width,
+      y: (e.clientY - rect.top) * state.h / rect.height
+    };
+  }
+
+  colorCanvas.addEventListener("click", (e) => {
+    if (!state.loaded || !state.colorCanvasReady || state.tool !== "fill") return;
+    const pt = canvasPoint(e);
+    if (!pt) return;
+    const x = Math.floor(pt.x), y = Math.floor(pt.y);
+    if (x < 0 || x >= state.w || y < 0 || y >= state.h) return;
+    if (state.mode === "auto") autoFillAt(y * state.w + x);
+    else fillAt(y * state.w + x);
+  });
+
+  /* freehand brush: useful when a photo outline has gaps */
+  function syncFromCanvas() {
+    state.imgData = state.colorCtx.getImageData(0, 0, state.w, state.h);
+    state.packed = new Uint32Array(state.imgData.data.buffer);
+  }
+
+  function updateWorkHint() {
+    if (state.mode === "auto") {
+      workHint.textContent = state.tool === "brush"
+        ? "Drag on the picture to paint by hand with the selected colour."
+        : "Tap a numbered section to colour it with its own colour. Tap a colour chip to see its sections.";
+    } else {
+      workHint.textContent = state.tool === "brush"
+        ? "Drag on the picture to paint with the selected colour."
+        : "Tap a part of the picture to fill it with the selected colour.";
+    }
+  }
+
+  function selectTool(tool) {
+    state.tool = tool;
+    fillBtn.classList.toggle("sel", tool === "fill");
+    brushBtn.classList.toggle("sel", tool === "brush");
+    colorCanvas.style.touchAction = tool === "brush" ? "none" : "manipulation";
+    updateWorkHint();
+  }
+  fillBtn.addEventListener("click", () => selectTool("fill"));
+  brushBtn.addEventListener("click", () => selectTool("brush"));
+
+  let lastPt = null;
+  colorCanvas.addEventListener("pointerdown", (e) => {
+    if (!state.loaded || !state.colorCanvasReady || state.tool !== "brush") return;
+    e.preventDefault();
+    const pt = canvasPoint(e);
+    if (!pt) return;
+    finishFillAnim();
+    state.drawing = true;
+    lastPt = pt;
+    pushUndo();
+    try { colorCanvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    const ctx = state.colorCtx;
+    ctx.fillStyle = state.current;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, state.brushPx / 2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  colorCanvas.addEventListener("pointermove", (e) => {
+    if (!state.drawing || !lastPt) return;
+    e.preventDefault();
+    const pt = canvasPoint(e);
+    if (!pt) return;
+    drawBrushLine(lastPt, pt);
+    lastPt = pt;
+  });
+  function endBrush(e) {
+    if (!state.drawing) return;
+    state.drawing = false;
+    lastPt = null;
+    if (e && e.pointerId !== undefined) {
+      try { colorCanvas.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    }
+    syncFromCanvas();
+    state.hadColour = true;
+    updateToolButtons();
+    updatePage();
+  }
+  colorCanvas.addEventListener("pointerup", endBrush);
+  colorCanvas.addEventListener("pointercancel", endBrush);
+
+  function drawBrushLine(a, b) {
+    const ctx = state.colorCtx;
+    ctx.strokeStyle = state.current;
+    ctx.fillStyle = state.current;
+    ctx.lineWidth = state.brushPx;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  }
+
+  undoBtn.addEventListener("click", () => {
+    if (!state.undo.length) return;
+    cancelAuto();
+    finishFillAnim();
+    const prev = state.undo.pop();
+    state.packed.set(prev);
+    const prevDone = state.undoDone.pop();
+    if (prevDone && state.sections) state.sections.list.forEach((s, i) => { s.done = !!prevDone[i]; });
+    state.colorCtx.putImageData(state.imgData, 0, 0);
+    updateToolButtons();
+    updatePage();
+    refreshSections();
+  });
+
+  clearBtn.addEventListener("click", () => {
+    if (!state.colorCanvasReady) return;
+    resetColoringData();
+    updatePage();
+    refreshSections();
+  });
+
+  /* ---------- palette UI ---------- */
+  function selectColour(hex, keepHighlight) {
+    state.current = hex.toUpperCase();
+    currentChip.style.background = state.current;
+    currentHex.textContent = state.current;
+    const isWhite = state.current === WHITE;
+    eraseBtn.classList.toggle("sel", isWhite);
+    paletteWrap.querySelectorAll(".swatch").forEach((b) => {
+      b.classList.toggle("sel", !isWhite && b.dataset.hex === state.current);
+    });
+    if (!keepHighlight && state.hlColourHex !== null) {
+      state.hlColourHex = null;
+      updateSectionChipsState();
+      drawOverlay();
+    }
+  }
+
+  // Basic colours that are always in the palette, so red, yellow, blue and
+  // the other colours are never missing, whatever picture is loaded.
+  const MORE_COLOURS = [
+    "#E23B3B", // red
+    "#F08A24", // orange
+    "#FEC839", // yellow
+    "#2E9E5B", // green
+    "#1FA7A0", // teal
+    "#8FD3FF", // light blue
+    "#2F6FB0", // blue
+    "#7B4FC9", // purple
+    "#F07CA8", // pink
+    "#7A4A1E", // brown
+    "#1C1E1D", // black
+    "#91908E"  // grey
+  ];
+
+  function makeSwatch(hex, parent) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "swatch";
+    b.dataset.hex = hex;
+    b.style.setProperty("--c", hex);
+    b.setAttribute("aria-label", "Colour " + hex);
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    const lab = document.createElement("span");
+    lab.className = "hex";
+    lab.textContent = hex;
+    b.appendChild(dot);
+    b.appendChild(lab);
+    b.addEventListener("click", () => selectColour(hex));
+    parent.appendChild(b);
+  }
+
+  function renderPalette() {
+    swatchesEl.innerHTML = "";
+    swatchesExtra.innerHTML = "";
+    // colours found in the picture first
+    for (const hex of state.palette) makeSwatch(hex, swatchesEl);
+    // then the basic colours that the picture does not already have
+    const picCols = state.palette.map((hex) => hexToRgb(hex));
+    const extra = MORE_COLOURS.filter((hex) => {
+      const c = hexToRgb(hex);
+      return !picCols.some((q) => {
+        const d = (c[0] - q[0]) ** 2 + (c[1] - q[1]) ** 2 + (c[2] - q[2]) ** 2;
+        return d < 1600;
+      });
+    });
+    for (const hex of extra) makeSwatch(hex, swatchesExtra);
+    swatchesMore.hidden = extra.length === 0;
+    const def = state.palette[0] || MORE_COLOURS[0];
+    selectColour(def);
+  }
+
+  eraseBtn.addEventListener("click", () => selectColour(WHITE));
+
+  /* ---------- page style buttons ---------- */
+  function setPageMode(mode) {
+    state.pageMode = mode;
+    pageColouredBtn.classList.toggle("sel", mode === "colored");
+    pageBlankBtn.classList.toggle("sel", mode === "blank");
+    updatePage();
+  }
+  pageColouredBtn.addEventListener("click", () => setPageMode("colored"));
+  pageBlankBtn.addEventListener("click", () => setPageMode("blank"));
+
+  /* ---------- colouring mode: by hand or auto colour (paint by numbers) ---------- */
+  function setMode(mode) {
+    state.mode = mode;
+    handBtn.classList.toggle("sel", mode === "hand");
+    autoBtn.classList.toggle("sel", mode === "auto");
+    sectionWrap.hidden = mode !== "auto";
+    if (mode === "auto") {
+      if (state.loaded && state.colorCanvasReady) {
+        buildSections();
+        const count = state.sections ? state.sections.list.length : 0;
+        setStatus(count
+          ? "Auto colour found " + count + " sections. Tap a colour chip to see where it goes, then tap a section to colour it!"
+          : "Tap a section of the picture to colour it.");
+      }
+    } else {
+      cancelAuto();
+      state.hlColourHex = null;
+      clearOverlay();
+    }
+    updateWorkHint();
+  }
+
+  handBtn.addEventListener("click", () => {
+    setMode("hand");
+    if (state.loaded) setStatus("By hand: tap a part to fill it, or pick Brush to draw.");
+  });
+
+  autoBtn.addEventListener("click", () => {
+    setMode("auto");
+  });
+
+  fillAllBtn.addEventListener("click", () => {
+    if (state.mode === "auto") fillAllSections();
+  });
+
+  function refreshLineArt() {
+    if (!state.blurred) return;
+    state.lineArt = makeLineArt(state.blurred, state.w, state.h, Number(strengthInput.value), state.palette);
+    initColoring();
+    if (state.pageMode !== "colored" && state.pageMode !== "blank") state.pageMode = "colored";
+    updatePage();
+    // new lines: find the sections again if Auto colour is on
+    if (state.mode === "auto" && state.loaded && state.colorRef) buildSections();
+  }
+
+  /* =====================================================
+     PART 6: load any picture from the device
+     ===================================================== */
+
+  // Keep the colours of the picture at the same size as the line art,
+  // so each area can get the colour it has in the real picture.
+  function buildColorRef(source, w, h) {
+    const cv = document.createElement("canvas");
+    cv.width = w;
+    cv.height = h;
+    const cx = cv.getContext("2d", { willReadFrequently: true });
+    cx.fillStyle = "#ffffff";
+    cx.fillRect(0, 0, w, h);
+    cx.imageSmoothingEnabled = true;
+    cx.imageSmoothingQuality = "high";
+    cx.drawImage(source, 0, 0, w, h);
+    return new Uint32Array(cx.getImageData(0, 0, w, h).data.buffer);
+  }
+
+  /* ---------- auto colour: numbered sections, their colours, and paint-by-numbers ---------- */
+  let autoRaf = null;
+
+  function cancelAuto() {
+    if (autoRaf) {
+      cancelAnimationFrame(autoRaf);
+      autoRaf = null;
+    }
+  }
+
+  // Walk every open area (pixels between the lines) and find its real colour.
+  function computeRegions() {
+    const w = state.w, h = state.h, n = w * h;
+    const ink = state.ink, ref = state.colorRef;
+    const seen = new Uint8Array(n);
+    const queue = new Int32Array(n);
+    const order = new Int32Array(n);
+    const regions = [];
+    let total = 0;
+    for (let start = 0; start < n; start++) {
+      if (ink[start] || seen[start]) continue;
+      let head = 0, tail = 0;
+      seen[start] = 1;
+      queue[tail++] = start;
+      const from = total;
+      let sr = 0, sg = 0, sb = 0;
+      while (head < tail) {
+        const i = queue[head++];
+        order[total++] = i;
+        const v = ref[i];
+        sr += v & 255; sg += (v >> 8) & 255; sb += (v >> 16) & 255;
+        const x = i % w, y = (i / w) | 0;
+        if (x > 0) { const k = i - 1; if (!ink[k] && !seen[k]) { seen[k] = 1; queue[tail++] = k; } }
+        if (x < w - 1) { const k = i + 1; if (!ink[k] && !seen[k]) { seen[k] = 1; queue[tail++] = k; } }
+        if (y > 0) { const k = i - w; if (!ink[k] && !seen[k]) { seen[k] = 1; queue[tail++] = k; } }
+        if (y < h - 1) { const k = i + w; if (!ink[k] && !seen[k]) { seen[k] = 1; queue[tail++] = k; } }
+      }
+      const cnt = tail;
+      const R = Math.round(sr / cnt), G = Math.round(sg / cnt), B = Math.round(sb / cnt);
+      regions.push({ from: from, to: total, area: cnt, colour: packRGB(R, G, B), hex: toHex(R, G, B) });
+    }
+    return { w: w, h: h, n: n, order: order, regions: regions };
+  }
+
+  // Find the big sections, give each a number and its colour, and label them on the picture.
+  function buildSections() {
+    if (!state.loaded || !state.colorCanvasReady || !state.colorRef) return;
+    cancelAuto();
+    finishFillAnim();
+    const data = computeRegions();
+    const w = data.w, order = data.order;
+    const minArea = Math.max(300, Math.round(data.n * 0.0022));
+    const big = data.regions.filter((r) => r.area >= minArea).sort((a, b) => b.area - a.area).slice(0, 24);
+    const list = big.map((rg, i) => {
+      // put the number near the middle of the section, on one of its own pixels
+      let sx = 0, sy = 0;
+      for (let k = rg.from; k < rg.to; k++) { const px = order[k]; sx += px % w; sy += (px / w) | 0; }
+      sx /= rg.area; sy /= rg.area;
+      let seed = order[rg.from], bestD = Infinity;
+      for (let k = rg.from; k < rg.to; k++) {
+        const px = order[k];
+        const dx = (px % w) - sx, dy = ((px / w) | 0) - sy;
+        const d = dx * dx + dy * dy;
+        if (d < bestD) { bestD = d; seed = px; }
+      }
+      return { num: i + 1, from: rg.from, to: rg.to, area: rg.area, colour: rg.colour, hex: rg.hex, seed: seed, done: false };
+    });
+    state.sections = { list: list, order: order, w: data.w, h: data.h };
+    state.hlColourHex = null;
+    state.hlPixels = [];
+    renderSectionChips();
+    refreshSections();
+  }
+
+  function refreshSections() {
+    const S = state.sections;
+    if (!S || state.mode !== "auto") return;
+    updateSectionChipsState();
+    drawOverlay();
+  }
+
+  function clearOverlay() {
+    labelCanvas.width = 0;
+    labelCanvas.height = 0;
+    state.hlImg = null;
+    state.hlPixels = [];
+  }
+
+  function updateSectionChipsState() {
+    const hex = state.hlColourHex;
+    const S = state.sections;
+    sectionChips.querySelectorAll(".section-chip").forEach((b) => {
+      b.classList.toggle("sel", hex !== null && b.dataset.hex === hex);
+      let allDone = false, some = false;
+      if (S) {
+        const list = S.list.filter((s) => s.chipHex === b.dataset.hex);
+        allDone = list.length > 0 && list.every((s) => s.done);
+        some = list.some((s) => s.done);
+      }
+      b.classList.toggle("done", allDone);
+      b.classList.toggle("part", some && !allDone);
+    });
+  }
+
+  function renderSectionChips() {
+    sectionChips.innerHTML = "";
+    const S = state.sections;
+    if (!S) return;
+    // one chip per colour group: sections with the same colour (or almost the
+    // same) share a chip, so there are no near-duplicate chips
+    const groups = [];
+    for (const s of S.list) {
+      const c = hexToRgb(s.hex);
+      let g = null;
+      for (const q of groups) {
+        const qc = hexToRgb(q.hex);
+        const d = (c[0] - qc[0]) ** 2 + (c[1] - qc[1]) ** 2 + (c[2] - qc[2]) ** 2;
+        if (d < 900) { g = q; break; }
+      }
+      if (!g) { g = { hex: s.hex, sections: [] }; groups.push(g); }
+      g.sections.push(s);
+      s.chipHex = g.hex;
+    }
+    for (const g of groups) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "section-chip";
+      b.dataset.hex = g.hex;
+      b.style.setProperty("--c", g.hex);
+      const nums = g.sections.map((s) => s.num).join(", ");
+      b.setAttribute("aria-label", "Colour " + g.hex + ", sections " + nums);
+      for (const s of g.sections) {
+        const num = document.createElement("span");
+        num.className = "num";
+        num.textContent = String(s.num);
+        b.appendChild(num);
+      }
+      const sw = document.createElement("span");
+      sw.className = "sw";
+      const hx = document.createElement("span");
+      hx.textContent = g.hex;
+      b.appendChild(sw);
+      b.appendChild(hx);
+      b.addEventListener("click", () => toggleSectionColour(g.hex));
+      sectionChips.appendChild(b);
+    }
+    updateSectionChipsState();
+  }
+
+  // Tap a colour chip: show every section that has this colour on the picture.
+  function toggleSectionColour(hex) {
+    if (state.hlColourHex === hex) {
+      state.hlColourHex = null;
+    } else {
+      state.hlColourHex = hex;
+      selectColour(hex, true);
+    }
+    updateSectionChipsState();
+    drawOverlay();
+  }
+
+  // Draw the highlight for the chosen colour, then the numbers of the sections not done yet.
+  function drawOverlay() {
+    const S = state.sections;
+    if (!S) { clearOverlay(); return; }
+    const w = S.w, h = S.h;
+    if (labelCanvas.width !== w || labelCanvas.height !== h) {
+      labelCanvas.width = w;
+      labelCanvas.height = h;
+      state.hlImg = null;
+      state.hlPixels = [];
+    }
+    if (!state.hlImg) state.hlImg = labelCtx.createImageData(w, h);
+    const hd = state.hlImg.data;
+    // remove the highlight drawn last time
+    for (const px of state.hlPixels) { const o = px * 4; hd[o] = hd[o + 1] = hd[o + 2] = hd[o + 3] = 0; }
+    state.hlPixels = [];
+    if (state.hlColourHex) {
+      const sel = S.list.find((s) => s.chipHex === state.hlColourHex && !s.done);
+      if (sel) {
+        const hx = hexToRgb(sel.hex);
+        // a lighter tint of the colour, so it is easy to see over the white paper
+        const r = Math.round((hx[0] + 510) / 3), g = Math.round((hx[1] + 510) / 3), b = Math.round((hx[2] + 510) / 3);
+        for (const s of S.list) {
+          if (s.chipHex !== state.hlColourHex || s.done) continue;
+          for (let k = s.from; k < s.to; k++) {
+            const px = S.order[k];
+            const o = px * 4;
+            hd[o] = r; hd[o + 1] = g; hd[o + 2] = b; hd[o + 3] = 130;
+            state.hlPixels.push(px);
+          }
+        }
+      }
+    }
+    labelCtx.putImageData(state.hlImg, 0, 0);
+    const R = Math.max(13, Math.round(Math.min(w, h) * 0.034));
+    labelCtx.textAlign = "center";
+    labelCtx.textBaseline = "middle";
+    for (const s of S.list) {
+      if (s.done) continue;
+      const sx = s.seed % w, sy = (s.seed / w) | 0;
+      labelCtx.beginPath();
+      labelCtx.arc(sx, sy, R, 0, Math.PI * 2);
+      labelCtx.fillStyle = "rgba(255, 250, 240, 0.94)";
+      labelCtx.fill();
+      labelCtx.lineWidth = Math.max(2, R * 0.14);
+      labelCtx.strokeStyle = "rgba(58, 32, 17, 0.85)";
+      labelCtx.stroke();
+      labelCtx.fillStyle = "#3a2017";
+      labelCtx.font = '900 ' + Math.round(R * 1.08) + 'px "Nunito", sans-serif';
+      labelCtx.fillText(String(s.num), sx, sy + R * 0.07);
+    }
+  }
+
+  // Tap a section: fill that whole area with the colour it has in the real picture.
+  function autoFillAt(i) {
+    if (!state.loaded || !state.colorCanvasReady || !state.colorRef) return;
+    const w = state.w, h = state.h, n = w * h;
+    if (i < 0 || i >= n || state.ink[i]) return;
+    const ref = state.colorRef, ink = state.ink;
+    const seen = new Uint8Array(n);
+    const queue = new Int32Array(n);
+    let head = 0, tail = 0;
+    seen[i] = 1;
+    queue[tail++] = i;
+    let sr = 0, sg = 0, sb = 0;
+    while (head < tail) {
+      const j = queue[head++];
+      const v = ref[j];
+      sr += v & 255; sg += (v >> 8) & 255; sb += (v >> 16) & 255;
+      const x = j % w, y = (j / w) | 0;
+      if (x > 0) { const k = j - 1; if (!ink[k] && !seen[k]) { seen[k] = 1; queue[tail++] = k; } }
+      if (x < w - 1) { const k = j + 1; if (!ink[k] && !seen[k]) { seen[k] = 1; queue[tail++] = k; } }
+      if (y > 0) { const k = j - w; if (!ink[k] && !seen[k]) { seen[k] = 1; queue[tail++] = k; } }
+      if (y < h - 1) { const k = j + w; if (!ink[k] && !seen[k]) { seen[k] = 1; queue[tail++] = k; } }
+    }
+    const cnt = tail;
+    const R = Math.round(sr / cnt), G = Math.round(sg / cnt), B = Math.round(sb / cnt);
+    const colour = packRGB(R, G, B);
+    const hex = toHex(R, G, B);
+    const packed = state.packed;
+    finishFillAnim();
+    pushUndo();
+    for (let k = 0; k < cnt; k++) packed[queue[k]] = colour;
+    // mark every numbered section in this area as done
+    if (state.sections) {
+      const mask = new Uint8Array(n);
+      for (let k = 0; k < cnt; k++) mask[queue[k]] = 1;
+      for (const s of state.sections.list) if (mask[s.seed]) s.done = true;
+    }
+    state.hadColour = true;
+    updateToolButtons();
+    updatePage();
+    refreshSections();
+    setStatus("Filled that section with " + hex + ".");
+    playFill(queue, cnt, colour, i, hex);
+  }
+
+  // "Fill all": fill every section at once with its own colour.
+  function fillAllSections() {
+    if (!state.loaded || !state.colorCanvasReady || !state.colorRef) return;
+    cancelAuto();
+    finishFillAnim();
+    const data = computeRegions();
+    if (!data.regions.length) return;
+    pushUndo();
+    state.hadColour = true;
+    updateToolButtons();
+    setStatus("Filling every section…");
+    const regions = data.regions.slice().sort((a, b) => b.area - a.area);
+    const packed = state.packed;
+    const budget = Math.max(3000, Math.round(data.n / 70));
+    let idx = 0, frame = 0;
+    function step() {
+      autoRaf = null;
+      let work = 0;
+      while (idx < regions.length && work < budget) {
+        const rg = regions[idx++];
+        for (let k = rg.from; k < rg.to; k++) packed[data.order[k]] = rg.colour;
+        work += rg.area;
+      }
+      state.colorCtx.putImageData(state.imgData, 0, 0);
+      if (++frame % 4 === 0 || idx >= regions.length) { updatePage(); refreshSections(); }
+      if (idx < regions.length) {
+        autoRaf = requestAnimationFrame(step);
+      } else {
+        if (state.sections) for (const s of state.sections.list) s.done = true;
+        refreshSections();
+        setStatus("All sections are filled with their colours. Tap Undo to clear them, or choose By hand to paint yourself.");
+      }
+    }
+    autoRaf = requestAnimationFrame(step);
+  }
+
+  async function loadFile(file) {
+    if (!file) return;
+    cancelAuto();
+    if (!file.type || !file.type.startsWith("image/")) {
+      setStatus("That file is not an image. Pick a photo or a drawing.", true);
+      return;
+    }
+    if (state.busy) return;
+    state.busy = true;
+    setStatus("Reading your picture and finding its colours…");
+
+    let source = null, sw = 0, sh = 0;
+    try {
+      if (window.createImageBitmap) {
+        try {
+          source = await createImageBitmap(file, { imageOrientation: "from-image" });
+        } catch (e) {
+          source = await createImageBitmap(file);
+        }
+      } else {
+        source = await loadViaImg(file);
+      }
+      sw = source.width;
+      sh = source.height;
+    } catch (err) {
+      try {
+        source = await loadViaImg(file);
+        sw = source.naturalWidth;
+        sh = source.naturalHeight;
+      } catch (err2) {
+        source = null;
+      }
+    }
+
+    if (!source || !sw || !sh) {
+      state.busy = false;
+      setStatus("Sorry, this picture could not be opened. Try a JPG or PNG.", true);
+      return;
+    }
+
+    // Let the browser paint the "working…" message before the busy pixel work.
+    await new Promise((r) => setTimeout(r, 20));
+
+    try {
+      const palette = extractPalette(source, sw, sh);
+      const res = buildBlurredGray(source, sw, sh);
+      const colorRef = buildColorRef(source, res.w, res.h);
+      if (source.close) source.close();
+      state.blurred = res;
+      state.w = res.w;
+      state.h = res.h;
+      state.palette = palette;
+      state.colorRef = colorRef;
+      setMode("hand");
+
+      state.loaded = true;
+      strengthInput.disabled = false;
+      downloadBtn.disabled = false;
+      printBtn.disabled = false;
+      pageColouredBtn.disabled = false;
+      pageBlankBtn.disabled = false;
+      handBtn.disabled = false;
+      autoBtn.disabled = false;
+      pickBtn.hidden = true;
+      anotherBtn.hidden = false;
+      workEmpty.hidden = true;
+      paletteWrap.hidden = false;
+      canvasWrap.hidden = false;
+      workHint.hidden = false;
+      pageBlock.hidden = false;
+
+      state.pageMode = "colored";
+      state.ink = null;
+      refreshLineArt();
+      setPageMode("colored");
+      renderPalette();
+      setStatus("Found " + palette.length + " colours. Colour it by hand, or press Auto colour!");
+    } catch (err) {
+      setStatus("Sorry, something went wrong with this picture. Try another one.", true);
+    }
+    state.busy = false;
+  }
+
+  /* ---------- buttons ---------- */
+  pickBtn.addEventListener("click", () => fileInput.click());
+  anotherBtn.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", () => {
+    const f = fileInput.files && fileInput.files[0];
+    fileInput.value = "";           // allow picking the same file again
+    if (f) loadFile(f);
+  });
+
+  let sliderRaf = null;
+  strengthInput.addEventListener("input", () => {
+    if (!state.loaded || sliderRaf) return;
+    sliderRaf = requestAnimationFrame(() => {
+      sliderRaf = null;
+      const had = state.hadColour;
+      refreshLineArt();
+      if (had) setStatus("Lines updated. Your colours were cleared — colour it again!");
+    });
+  });
+
+  downloadBtn.addEventListener("click", () => {
+    if (!state.loaded) return;
+    const a = document.createElement("a");
+    a.download = "christmas-coloring-page.png";
+    a.href = pageCanvas.toDataURL("image/png");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setStatus("Your coloring page was downloaded. Have fun coloring! 🖍️");
+  });
+
+  printBtn.addEventListener("click", async () => {
+    if (!state.loaded) return;
+    try {
+      printImg.src = pageCanvas.toDataURL("image/png");
+      if (printImg.decode) await printImg.decode().catch(() => {});
+    } catch (e) { /* printing still works with the previous image */ }
+    window.print();
+  });
+
+  /* ---------- drag and drop ---------- */
+  const dropZones = [paletteWrap, pageBlock, workEmpty];
+  dropZones.forEach((zone) => {
+    ["dragenter", "dragover"].forEach((ev) => {
+      zone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        zone.classList.add("dragging");
+      });
+    });
+    ["dragleave", "drop"].forEach((ev) => {
+      zone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        zone.classList.remove("dragging");
+      });
+    });
+    zone.addEventListener("drop", (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) loadFile(f);
+    });
+  });
+
+  /* ---------- first paint (wait for the festive fonts) ---------- */
+  function firstPaint() {
+    drawPage(null);
+  }
+  if (document.fonts && document.fonts.load) {
+    Promise.all([
+      document.fonts.load('700 112px "Mountains of Christmas"'),
+      document.fonts.load('600 46px "Caveat"'),
+      document.fonts.load('800 28px "Nunito"')
+    ]).catch(() => {}).then(() => {
+      if (!state.loaded) firstPaint();
+      else updatePage();
+    });
+    setTimeout(() => { if (!state.loaded) firstPaint(); }, 1200);
+  } else {
+    firstPaint();
+  }
+  firstPaint();
+
+  /* =====================================================
+     PART 7: falling snow (WebGL layer first, 2D fallback)
+     ===================================================== */
+  const canvas = document.getElementById("snow");
+  const embedMode = document.documentElement.classList.contains("embed");
+  const snowGL = !reduceMotion && !embedMode && typeof window.initSnowGL === "function" && window.initSnowGL(canvas);
+
+  if (!reduceMotion && !embedMode && !snowGL) {
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+    let snowW = 0, snowH = 0, snowRaf = null;
+
+    function makeSnow() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      snowW = window.innerWidth;
+      snowH = window.innerHeight;
+      canvas.width = Math.floor(snowW * dpr);
+      canvas.height = Math.floor(snowH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = clamp(Math.floor(snowW / 9), 40, 150);
+      flakes = [];
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * snowW,
+          y: Math.random() * snowH,
+          r: 0.8 + Math.random() * 2.4,
+          vy: 0.35 + Math.random() * 1.15,
+          drift: 0.25 + Math.random() * 0.9,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.35 + Math.random() * 0.55
+        });
+      }
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, snowW, snowH);
+      for (const f of flakes) {
+        f.phase += 0.012;
+        f.y += f.vy;
+        f.x += Math.sin(f.phase) * f.drift * 0.5;
+        if (f.y > snowH + 6) { f.y = -6; f.x = Math.random() * snowW; }
+        if (f.x < -6) f.x = snowW + 6;
+        if (f.x > snowW + 6) f.x = -6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 250, 240, " + f.alpha + ")";
+        ctx.fill();
+      }
+      snowRaf = requestAnimationFrame(drawSnow);
+    }
+
+    makeSnow();
+    drawSnow();
+    window.addEventListener("resize", makeSnow);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && snowRaf) {
+        cancelAnimationFrame(snowRaf);
+        snowRaf = null;
+      } else if (!document.hidden && !snowRaf) {
+        drawSnow();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

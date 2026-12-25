@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" role="img" aria-label="Photo spot for Papa">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#081f23"/><stop offset="0.55" stop-color="#16484b"/><stop offset="1" stop-color="#2c6d63"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#f6c453" stop-opacity="0.4"/><stop offset="1" stop-color="#f6c453" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="660" fill="url(#sky)"/>
+  <circle cx="300" cy="270" r="290" fill="url(#glow)"/>
+  <g fill="#fff4dc" opacity="0.8">
+    <circle cx="70" cy="70" r="2.4"/><circle cx="150" cy="130" r="1.8"/><circle cx="500" cy="84" r="2.2"/>
+    <circle cx="540" cy="160" r="1.6"/><circle cx="420" cy="60" r="1.7"/><circle cx="240" cy="90" r="1.5"/>
+  </g>
+  <g fill="#0c2f33" opacity="0.9">
+    <path d="M60 500 L140 300 L220 500 Z"/><path d="M380 500 L460 290 L540 500 Z"/>
+    <path d="M-20 520 L60 360 L140 520 Z"/><path d="M460 520 L540 350 L620 520 Z"/>
+  </g>
+  <path d="M0 560 Q150 500 300 530 T600 545 V660 H0 Z" fill="#e9f3f0"/>
+  <path d="M0 600 Q160 560 320 590 T600 585 V660 H0 Z" fill="#cfe3e2"/>
+  <!-- figure silhouette -->
+  <path d="M150 660 q0 -190 150 -190 q150 0 150 190 z" fill="#b3202a"/>
+  <path d="M150 660 q0 -190 150 -190 q-96 42 -100 190 z" fill="#8f1820" opacity="0.55"/>
+  <rect x="236" y="452" width="128" height="40" rx="18" fill="#146b3a"/>
+  <circle cx="300" cy="352" r="82" fill="#f3c9a2"/>
+  <path d="M216 342 q4 -96 84 -100 q80 4 84 100 q-20 -34 -84 -34 q-64 0 -84 34 z" fill="#146b3a"/>
+  <path d="M216 342 q-6 58 44 68 q-30 -28 -28 -68 z" fill="#146b3a"/>
+  <circle cx="178" cy="412" r="20" fill="#fff4dc"/>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" fill="#fff4dc">
+    <text x="300" y="606" font-size="46" font-weight="700" letter-spacing="8">PAPA</text>
+    <text x="300" y="634" font-size="16" letter-spacing="4" opacity="0.75">PHOTO SPOT</text>
+  </g>
+</svg>
