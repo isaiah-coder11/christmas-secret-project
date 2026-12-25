@@ -1,0 +1,33 @@
+name: Publish site files
+
+on:
+  push:
+    paths:
+      - .github/workflows/sync.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the live site files
+        run: |
+          set -e
+          base=https://christmas-secret-project-r60aep.freebuff.site
+          mkdir -p assets
+          curl -fsSL "$base/" -o index.html
+          curl -fsSL "$base/coloring" -o coloring.html
+          for f in path.webp wheel-bg.webp snow-gl.js photo-mama.svg photo-papa.svg photo-hana.svg; do
+            curl -fsSL "$base/assets/$f" -o "assets/$f"
+          done
+      - name: Commit and push
+        run: |
+          git config user.name "Isaiah"
+          git config user.email "isaiah.offengenden@gmail.com"
+          git add index.html coloring.html assets
+          git diff --cached --quiet || git commit -m "Add the site files"
+          git push
