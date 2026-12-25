@@ -1335,6 +1335,32 @@
     }
   }
 
+  // Edge-preserving smooth: average the neighbours that have a similar colour.
+  // Fur, hair, grass and fabric grain flatten out, but real outlines (a face,
+  // a hat, a dark object on a light wall) stay sharp.
+  function bilateralRGB(src, dst, w, h, R, range) {
+    const r2 = range * range;
+    for (let y = 0; y < h; y++) {
+      const y0 = y > R ? y - R : 0, y1 = y + R < h ? y + R : h - 1;
+      for (let x = 0; x < w; x++) {
+        const x0 = x > R ? x - R : 0, x1 = x + R < w ? x + R : w - 1;
+        const c = (y * w + x) * 3;
+        const r0 = src[c], g0 = src[c + 1], b0 = src[c + 2];
+        let sr = 0, sg = 0, sb = 0, sw = 0;
+        for (let yy = y0; yy <= y1; yy++) {
+          const row = yy * w;
+          for (let xx = x0; xx <= x1; xx++) {
+            const j = (row + xx) * 3;
+            const dr = src[j] - r0, dg = src[j + 1] - g0, db = src[j + 2] - b0;
+            if (dr * dr + dg * dg + db * db > r2) continue;
+            sr += src[j]; sg += src[j + 1]; sb += src[j + 2]; sw++;
+          }
+        }
+        dst[c] = sr / sw; dst[c + 1] = sg / sw; dst[c + 2] = sb / sw;
+      }
+    }
+  }
+
   // Smallest edge value that keeps at most `frac` of all pixels at or above it.
   function edgeThreshold(mag, frac) {
     const BINS = 1024;
@@ -1686,12 +1712,13 @@
       //    do not turn into lines, then keep thin edge ridges and join the weak
       //    parts of a line to the strong parts.
       const rgb = smooth.rgb;
-      const soft = new Float32Array(rgb);
+      // Denoise with two edge-preserving passes. Plain blur was not enough: fur
+      // and hair strands stayed as jagged squiggles on hands and clothes.
+      const soft = new Float32Array(n * 3);
       const stmp = new Float32Array(n * 3);
-      for (let p = 0; p < 2; p++) {
-        blurH3(soft, stmp, w, h);
-        blurV3(stmp, soft, w, h);
-      }
+      bilateralRGB(rgb, soft, w, h, 6, 50);
+      bilateralRGB(soft, stmp, w, h, 5, 40);
+      soft.set(stmp);
       const mag = new Float32Array(n);
       const dir = new Uint8Array(n);
       for (let y = 1; y < h - 1; y++) {
@@ -1732,7 +1759,7 @@
       const hiBase = (0.27 - 0.21 * t) * 255;
       const loBase = (0.115 - 0.085 * t) * 255;
       const hi = Math.max(hiBase, edgeThreshold(ridge, 0.03));
-      const lo = Math.max(loBase, hi * 0.45, edgeThreshold(ridge, 0.07));
+      const lo = Math.max(loBase, hi * 0.5, edgeThreshold(ridge, 0.07));
       // hysteresis: weak ridge pixels join the line when they touch a strong one
       const hq = new Int32Array(n);
       let hHead = 0, hTail = 0;
@@ -1768,7 +1795,7 @@
             const sum = I[(y1 + 1) * (w + 1) + x1 + 1] - I[y0 * (w + 1) + x1 + 1] - I[(y1 + 1) * (w + 1) + x0] + I[y0 * (w + 1) + x0];
             const bg = sum / ((y1 - y0 + 1) * (x1 - x0 + 1));
             const i = y * w + x;
-            if (rawGray[i] < bg - 55 && rawGray[i] < 70 && bg > 100) det[i] = 1;
+            if (rawGray[i] < bg - 36 && rawGray[i] < 105 && bg > 90) det[i] = 1;
           }
         }
         // keep only compact dark blobs of a useful size (not edge noise, not big shadows)
@@ -1794,7 +1821,7 @@
           }
           const bbox = (maxx - minx + 1) * (maxy - miny + 1);
           // only compact blobs (eyes, noses): jagged dark gaps in leaves stay open
-          if (tl >= Math.max(20, Math.round(n * 0.00006)) && tl <= n * 0.004 && tl >= bbox * 0.45) {
+          if (tl >= Math.max(16, Math.round(n * 0.00004)) && tl <= n * 0.005 && tl >= bbox * 0.3) {
             for (let k = 0; k < tl; k++) mark[comp[k]] = 1;
           }
         }
@@ -1805,8 +1832,8 @@
       if (K > 1) {
         let rl = nearestLabels(soft, n, pr, pg, pb);
         rl = smoothLabels(rl, w, h, K, 4);
-        for (let q = 0; q < 2; q++) rl = mergeSmallLabels(rl, w, h, K, Math.round(n * 0.02));
-        rl = smoothLabels(rl, w, h, K, 2);
+        for (let q = 0; q < 2; q++) rl = mergeSmallLabels(rl, w, h, K, Math.round(n * 0.03));
+        rl = smoothLabels(rl, w, h, K, 3);
         for (let y = 0; y < h; y++) {
           const row = y * w;
           for (let x = 0; x < w; x++) {
@@ -1859,7 +1886,7 @@
     // remove tiny specks that are too small to colour in
     const seen = new Uint8Array(n);
     const comp = new Int32Array(n);
-    const minSize = isDrawing ? Math.max(12, Math.round(n / 60000)) : Math.max(60, Math.round(n / 12000));
+    const minSize = isDrawing ? Math.max(12, Math.round(n / 60000)) : Math.max(70, Math.round(n / 10000));
     for (let start = 0; start < n; start++) {
       if (!mark[start] || seen[start]) continue;
       let cHead = 0, cTail = 0;
@@ -1964,7 +1991,7 @@
     // Add missing lines: check every open area of the finished drawing. If one
     // area still holds two clearly different colour groups, the line between
     // them was missed. Draw that line now, so every colour group is closed.
-    if (K > 1 && labels && (paper >= 160 || !isDrawing)) {
+    if (K > 1 && labels && isDrawing && paper >= 160) {
       const flag = new Uint8Array(n); // 0 new, 1 checked, 2 new line, 3 in this area
       const q = new Int32Array(n);
       const minArea = Math.max(400, Math.round(n * 0.0015));
