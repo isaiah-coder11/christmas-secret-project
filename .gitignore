@@ -20,3 +20,6 @@ Thumbs.db
 # Editor files
 .vscode/
 .idea/
+
+# Screenshots from checks
+out/

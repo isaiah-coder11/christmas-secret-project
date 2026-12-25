@@ -21,7 +21,7 @@ jobs:
           mkdir -p assets
           curl -fsSL "$base/" -o index.html
           curl -fsSL "$base/coloring" -o coloring.html
-          for f in path.webp wheel-bg.webp snow-gl.js photo-mama.svg photo-papa.svg photo-hana.svg; do
+          for f in path.webp wheel-bg.webp snow-gl.js photo-mama.jpg photo-papa.jpg photo-hana.jpg; do
             curl -fsSL "$base/assets/$f" -o "assets/$f"
           done
       - name: Commit and push
